@@ -999,7 +999,7 @@ var ENGINE = (function(){
     var t = norm(text);
     return groups.length>0 && groups.every(function(g){ return g.some(function(k){ return t.indexOf(k)>=0; }); });
   }
-  // 判定：「、」分隔的關鍵字都要出現，而且順序要跟試算表一樣；同一組可用「／」分隔同義詞
+  // （舊）照順序比對；判定 11-30 起改用 hit，不管順序
   function hitOrder(text, groups){
     var t = norm(text), pos = 0;
     if(!groups.length) return false;
@@ -1168,7 +1168,7 @@ var ENGINE = (function(){
         var gs = String(p.g||'').trim().slice(0,200);
         if(!norm(gs)) return {ok:false, msg:'請輸入問題或答案'};
         var v2 = soupVer(S,c,p.src), keys = parseKeys(((S.soupQ||{})[v2]||{}).keys);
-        var okk = keys.length > 0 && hitOrder(gs, keys);   // 判定還沒填：一律當問題回答
+        var okk = keys.length > 0 && hit(gs, keys);   // 判定還沒填：一律當問題回答
         // 沒答對：照「土關-問答」回是／不是，都沒對到回無關（由上往下第一個對到的列生效）
         var rr = '';
         if(!okk){
@@ -2359,7 +2359,7 @@ function vAdmin(){
     <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="huntAdd()">＋ 新增題目</button><button class="btn" onclick="huntSave()">儲存題目</button></div></div>
 
   <div class="card"><h3>${ic('soup')}土關海龜湯</h3>
-    <div class="muted">海龜湯題目都在試算表「土關-海龜湯」分頁填（由上往下題目 1～10，照「戲班設定」的「社」欄發題；判定關鍵字要全部出現、順序一樣才算對），是非題的回答在「土關-問答」分頁（沒對到回「無關」）。每班一張專屬 QR Code，引言一起印在紙上；掃了先看規則，按確定開始計時 5 分鐘；同一班每個人都可以掃，不會重新計時。</div>
+    <div class="muted">海龜湯題目都在試算表「土關-海龜湯」分頁填（由上往下題目 1～10，照「戲班設定」的「社」欄發題；判定關鍵字要全部出現才算對，不管順序），是非題的回答在「土關-問答」分頁（沒對到回「無關」）。每班一張專屬 QR Code，引言一起印在紙上；掃了先看規則，按確定開始計時 5 分鐘；同一班每個人都可以掃，不會重新計時。</div>
     <div class="row" style="margin-top:10px"><button class="btn" onclick="printQR()">🖨 列印 20 班 QR Code</button><button class="btn ghost" onclick="ss.sub='reg';ss.station='土';render()">看各班海龜湯紀錄</button></div></div>
 
   <div class="card"><h3>${ic('dice')}勝場 → 可猜次數</h3>
