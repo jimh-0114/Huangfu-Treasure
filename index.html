@@ -622,6 +622,9 @@ main{max-width:1600px}
 .st-plain .solo-row.cur{box-shadow:none;border:2px solid var(--ec,var(--brick))}
 .st-plain .solo-pick button{font-size:22px;padding:22px 10px;transition:none}
 .st-all{margin-top:6px}.st-all summary{cursor:pointer;padding:12px;font-weight:700;color:var(--muted)}
+.soup-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.soup-btns .btn{width:100%;padding:12px 6px}
+.soup-ans b{color:var(--ec,#8a5f2e);font-size:17px}.soup-ans p{margin:6px 0 0;line-height:1.8}
+.bub.me.ans{background:#5d3a12}.bub.me small{display:block;font-size:12px;opacity:.75}
 .bub.wait{opacity:.55;letter-spacing:3px}
 .navbar{position:sticky;top:0;z-index:40;background:rgba(142,31,23,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(241,215,155,.5);box-shadow:0 8px 18px -12px rgba(80,10,5,.7)}
 .navbar nav.tabs{position:static;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
@@ -858,7 +861,7 @@ const KEY = 'huangfu-treasure-v2';   // 本機示範模式的資料
 const ELEMS = ['金','木','水','火','土'];
 const DUEL = ['金','木','水'];                        // 對戰關卡：關主登記勝負
 // 網頁文案：預設文字寫在這裡，Google 試算表「網頁文案」分頁有填就用試算表的（空白＝用預設）
-const COPY_DEF = {"故事-標題":"黃府大戲．解密尋印","故事-第1段":"清道光年間，開蘭首位舉人黃纘緒先生興建之三合院宅第隆重落成，並順利重修文昌祠。黃舉人平生酷愛傳統戲曲，更是宜蘭戲曲的重要推手。為慶祝雙喜臨門並酬謝文昌帝君賜福，黃舉人特地於文昌祠廟埕搭設大戲台、盛大開筵，發帖邀請全台各大知名戲班前來會演祝賀。","故事-第2段":"然在大戲開演前夕，黃舉人最珍貴的「文魁舉人印信」以及壓軸戲班登台必備的「鎮班秘笈」，竟在熱鬧的傳藝街市中意外遺失！印信被鎖入黃舉人宅正廳的「五行鎖靈箱」中，唯有解開散落於園區五大勝景的「金、木、水、火、土」五行密碼，方能開啟寶箱。","下令-標題":"黃舉人特此下令","下令-內容":"「凡能踏遍街市、通過五行試煉，並以精準算式破解密碼取回印信與秘笈者，即可獨占鰲頭，擔任本場賀壽大戲之壓軸主演，並獲黃府重賞！」","故事-第3段":"各路戲班聞訊蜂擁而至，一場結合智力、體力與傳統文化的五行尋寶大戰，正式拉開序幕！","故事-按鈕":"接下黃府令，開始闖關","金關-名稱":"環環相扣","金關-遊戲":"滾鐵圈＋投壺","金關-地點":"月河廣場","木關-名稱":"三連及第","木關-遊戲":"九宮格","木關-地點":"逗陣廣場","水關-名稱":"當頭棒喝","水關-遊戲":"猜拳棍棒","水關-地點":"黃舉人宅前","火關-名稱":"學富五車","火關-遊戲":"拍照解題","火關-地點":"小九份","土關-名稱":"水落石出","土關-遊戲":"海龜湯","土關-地點":"魯班街","火關-說明":"到小九份拍一張照片上傳，網頁就會出現國文題目和算式。照片不檢查，有上傳就可以。","土關-掃描前說明":"到魯班街找土關關主，拿你們戲班的 QR Code，掃描後遊戲就會開始。","海龜湯規則-標題":"水落石出・海龜湯","海龜湯規則-1":"推理出這樁怪事背後的真相（湯底）","海龜湯規則-2":"每次問一個問題，我只回答「是」、「不是」或「無關」，線索藏在魯班街","海龜湯規則-3":"限時 5 分鐘，每個人都可以用自己的手機看題目，但作答請用一支手機就好","海龜湯規則-4":"輸入答案，答對即取得土行密碼數字","我的題目-還沒有題目":"還沒有題目。金木水贏了、火關上傳照片後，那一關的題目就會出現在這裡；土關解出湯底直接給數字。","寶箱-步驟1標題":"五關都完成","寶箱-步驟1說明":"金木水關主登記勝負、火關上傳照片、土關結束，寶箱才會在這裡現身","寶箱-步驟2標題":"算出密碼數字","寶箱-步驟2說明":"每過一關，「我的題目」會出現那一關的題目（土關過關直接給數字），算出來的數字就是密碼其中一位","寶箱-步驟3標題":"{時間} 統一開始解箱","寶箱-步驟3說明":"網頁不會告訴你哪個數字放第幾位；輸入五個不重複的數字，系統會回覆幾 A 幾 B，直到猜中或次數用完","活動前-標題":"活動當天開放","活動前-日期":"1 月 15 日（五）","活動前-說明":"先看看地圖和闖關行程，題目與寶箱當天才會出現"};
+const COPY_DEF = {"故事-標題":"黃府大戲．解密尋印","故事-第1段":"清道光年間，開蘭首位舉人黃纘緒先生興建之三合院宅第隆重落成，並順利重修文昌祠。黃舉人平生酷愛傳統戲曲，更是宜蘭戲曲的重要推手。為慶祝雙喜臨門並酬謝文昌帝君賜福，黃舉人特地於文昌祠廟埕搭設大戲台、盛大開筵，發帖邀請全台各大知名戲班前來會演祝賀。","故事-第2段":"然在大戲開演前夕，黃舉人最珍貴的「文魁舉人印信」以及壓軸戲班登台必備的「鎮班秘笈」，竟在熱鬧的傳藝街市中意外遺失！印信被鎖入黃舉人宅正廳的「五行鎖靈箱」中，唯有解開散落於園區五大勝景的「金、木、水、火、土」五行密碼，方能開啟寶箱。","下令-標題":"黃舉人特此下令","下令-內容":"「凡能踏遍街市、通過五行試煉，並以精準算式破解密碼取回印信與秘笈者，即可獨占鰲頭，擔任本場賀壽大戲之壓軸主演，並獲黃府重賞！」","故事-第3段":"各路戲班聞訊蜂擁而至，一場結合智力、體力與傳統文化的五行尋寶大戰，正式拉開序幕！","故事-按鈕":"接下黃府令，開始闖關","金關-名稱":"環環相扣","金關-遊戲":"滾鐵圈＋投壺","金關-地點":"月河廣場","木關-名稱":"三連及第","木關-遊戲":"九宮格","木關-地點":"逗陣廣場","水關-名稱":"當頭棒喝","水關-遊戲":"猜拳棍棒","水關-地點":"黃舉人宅前","火關-名稱":"學富五車","火關-遊戲":"拍照解題","火關-地點":"小九份","土關-名稱":"水落石出","土關-遊戲":"海龜湯","土關-地點":"魯班街","火關-說明":"到小九份拍一張照片上傳，網頁就會出現國文題目和算式。照片不檢查，有上傳就可以。","土關-掃描前說明":"到魯班街找土關關主，拿你們戲班的 QR Code，掃描後遊戲就會開始。","海龜湯規則-標題":"水落石出・海龜湯","海龜湯規則-1":"推理出這樁怪事背後的真相（湯底）","海龜湯規則-2":"按「問問題」，每次問一個是非題，我只回答「是」、「不是」、「是也不是」或「無關」，線索藏在魯班街","海龜湯規則-3":"限時 5 分鐘，每個人都可以用自己的手機看題目，但作答請用一支手機就好","海龜湯規則-4":"想通了就按「我要作答」，把整個故事打出來（共 3 次機會），還原湯底即取得土行密碼數字","我的題目-還沒有題目":"還沒有題目。金木水贏了、火關上傳照片後，那一關的題目就會出現在這裡；土關解出湯底直接給數字。","寶箱-步驟1標題":"五關都完成","寶箱-步驟1說明":"金木水關主登記勝負、火關上傳照片、土關結束，寶箱才會在這裡現身","寶箱-步驟2標題":"算出密碼數字","寶箱-步驟2說明":"每過一關，「我的題目」會出現那一關的題目（土關過關直接給數字），算出來的數字就是密碼其中一位","寶箱-步驟3標題":"{時間} 統一開始解箱","寶箱-步驟3說明":"網頁不會告訴你哪個數字放第幾位；輸入五個不重複的數字，系統會回覆幾 A 幾 B，直到猜中或次數用完","活動前-標題":"活動當天開放","活動前-日期":"1 月 15 日（五）","活動前-說明":"先看看地圖和闖關行程，題目與寶箱當天才會出現"};
 const T = k => { const v = (S && S.copy || {})[k]; return (v!=null && String(v).trim()!=='') ? String(v) : (COPY_DEF[k] ?? ''); };
 const TH = k => nl2br(esc(T(k)));   // 放進畫面用（換行照試算表）
 const STATIONS = {
@@ -1029,6 +1032,9 @@ var ENGINE = (function(){
     if(d==='') d = half(((S.questions||{})[qKey('土',v)]||{}).ans).trim();
     return d;
   }
+  // 作答次數（問問題不算）
+  var SOUP_TRIES = 3;
+  function soupTries(s){ return (s.solves||[]).filter(function(x){ return x.k==='a'; }).length; }
   // 海龜湯時間到：自動結束、土關記輸（每次有人連線時檢查）
   function sweep(S, now){
     var ch = false, sp = S.soup || {};
@@ -1050,6 +1056,8 @@ var ENGINE = (function(){
     o.started = true; o.start = s.start; o.end = s.end || null; o.solved = !!s.solved;
     o.asks = s.asks || []; o.solves = s.solves || []; o.face = q.face || '';
     o.digit = s.solved ? s.digit : null;
+    o.answer = done ? (q.ans || '') : null;   // 答對或時間到才公布湯底
+    o.triesLeft = Math.max(0, SOUP_TRIES - soupTries(s));
     return o;
   }
   // 給所有裝置看的海龜湯紀錄（不含數字）
@@ -1163,12 +1171,12 @@ var ENGINE = (function(){
         if(s.end) return {ok:false, msg:'時間到，海龜湯已經結束'};
         var q = String(p.q||'').trim().slice(0,120);
         if(!norm(q)) return {ok:false, msg:'請輸入問題'};
-        var list = (S.soupQA||{})[soupVer(S,c,p.src)] || [], ans = '無關，換個問法試試';
+        var list = (S.soupQA||{})[soupVer(S,c,p.src)] || [], ans = '換個問法試試';
         for(var i=0;i<list.length;i++){
           var g = parseKeys(list[i].k);
           if(g.length && hit(q, g)){ ans = String(list[i].r||'').trim() || '是'; break; }
         }
-        s.asks = s.asks || []; s.asks.push({q:q, r:ans, ts:now});
+        s.solves = s.solves || []; s.solves.push({g:q, ok:false, r:ans, ts:now, k:'q'});
         return {ok:true, dirty:true, r:ans};
       }
       case 'soupSolve': {
@@ -1177,18 +1185,14 @@ var ENGINE = (function(){
         if(!s2) return {ok:false, msg:'請先掃土關關主給的 QR Code'};
         if(s2.solved) return {ok:true, correct:true};
         if(s2.end) return {ok:false, msg:'時間到，海龜湯已經結束'};
-        var gs = String(p.g||'').trim().slice(0,200);
-        if(!norm(gs)) return {ok:false, msg:'請輸入問題或答案'};
+        var gs = String(p.g||'').trim().slice(0,300);
+        if(!norm(gs)) return {ok:false, msg:'請把整個故事打出來'};
+        s2.solves = s2.solves || [];
+        if(soupTries(s2) >= SOUP_TRIES) return {ok:false, msg:'3 次作答機會用完了，可以繼續問問題'};
         var v2 = soupVer(S,c,p.src), keys = parseKeys(((S.soupQ||{})[v2]||{}).keys);
-        var okk = keys.length > 0 && hit(gs, keys);   // 判定還沒填：一律當問題回答
-        // 沒答對：照「土關-問答」回是／不是，都沒對到回無關（由上往下第一個對到的列生效）
-        var rr = '';
-        if(!okk){
-          rr = '無關';
-          var qa = (S.soupQA||{})[v2] || [];
-          for(var qi=0;qi<qa.length;qi++){ var kg = parseKeys(qa[qi].k); if(kg.length && hit(gs, kg)){ rr = String(qa[qi].r||'').trim() || '是'; break; } }
-        }
-        s2.solves = s2.solves || []; s2.solves.push({g:gs, ok:okk, r:rr, ts:now});
+        var okk = keys.length > 0 && hit(gs, keys);   // 湯底的關鍵點全部講到才算還原
+        var rr = okk ? '' : '還沒還原湯底';
+        s2.solves.push({g:gs, ok:okk, r:rr, ts:now, k:'a'});
         if(okk){
           s2.solved = true; s2.end = now; s2.digit = soupDigit(S,v2);
           S.results['土'] = S.results['土'] || {};
@@ -1321,7 +1325,7 @@ function loadLocal(){
   d.questions = Object.fromEntries(['金','木','水','火','土'].flatMap(e=>[1,2,3,4].map(v=>[`${e}-${v}`,
     {intro:`（示範）${e}關${v<=2?'上':'下'}半場引言`, q1:`（示範）${e}關題目${v}的第 1 小題`, q2:`（示範）${e}關題目${v}的第 2 小題`, formula:'第一題為X，第二題為Y\nX×Y＋1', img:'', ans:String({火:[9,2],木:[0,7],金:[5,3],水:[1,8],土:[6,4]}[e][[0,1,1,0][v-1]])}])));
   // 示範海龜湯（正式題目放在試算表「土關-海龜湯」分頁）
-  d.soupQ = Object.fromEntries([1,2,3,4,5,6,7,8,9,10].map(v=>[v, {intro:`（示範）題目${v}的引言`, face:`（示範題目${v}）一個師傅工作時，誰都不准靠近他的桌子。為什麼？`, keys:'熔金、高溫', digit:[6,4,6,6,4,6,6,4,6,6][v-1]+''}]));
+  d.soupQ = Object.fromEntries([1,2,3,4,5,6,7,8,9,10].map(v=>[v, {intro:`（示範）題目${v}的引言`, face:`（示範題目${v}）一個師傅工作時，誰都不准靠近他的桌子。為什麼？`, ans:'師傅正在熔金，金屬加熱到接近熔點，溫度非常高，所以請勿觸碰。', keys:'熔金、高溫', digit:[6,4,6,6,4,6,6,4,6,6][v-1]+''}]));
   d.soupQA = Object.fromEntries([1,2,3,4,5,6,7,8,9,10].map(v=>[v, [{k:'熔金／熔化', r:'是'}, {k:'煮飯／烤肉', r:'不是'}]]));
   try{
     const o = JSON.parse(localStorage.getItem(KEY)||'null');
@@ -1352,7 +1356,7 @@ function applyState(st){
   S.box = st.box||{}; S.hunt = st.hunt||{}; if(keep) S.hunt[MY] = keep;
   S.extra = st.extra||{}; S.extraAll = +st.extraAll||0;
   S.soup = st.soup||{}; S.mySoup = st.mySoup||null; S.soupIntro = st.soupIntro||{}; if(st.now) SKEW = st.now - Date.now();
-  const before = S.mine ? S.mine.length : 0, after = (st.mine||[]).length;
+  const nq = l => (l||[]).filter(m=>!m.soup).length, before = nq(S.mine), after = nq(st.mine);   // 土關給的是數字不是題目，不跳通知
   S.mine = st.mine||[];
   if(typeof MY==='number' && MINE_READY && after > before) toast('🎁 收到新題目！請到「我的題目」查看');
   if(typeof MY==='number') MINE_READY = true;
@@ -2637,17 +2641,20 @@ function vSoup(){
       <div class="row" style="justify-content:space-between;gap:8px"><b class="soup-ttl">土・水落石出（社會）</b><span id="soupSt">${status}</span></div>
       <div class="soup-face">${s.face?nl2br(s.face):'（題目還沒設定，請找工作人員）'}</div>
       <button class="btn ghost sm" style="margin-top:6px" onclick="showSoupRules()">看規則</button></div>
+    ${done && s.answer ? `<div class="card soup-ans"><b>湯底（真相）</b><p>${nl2br(s.answer)}</p></div>` : ''}
     <div class="card soup-chat" id="soupChat">${soupChatHTML(s)}</div>
-    ${done?'':`<div class="soup-input"><input type="text" id="soupG" maxlength="200" placeholder="輸入問題或答案" onkeydown="if(event.key==='Enter')soupSolve()">
-      <button class="btn gold" onclick="soupSolve()">送出</button></div>`}`;
+    ${done?'':`<div class="soup-input"><input type="text" id="soupG" maxlength="300" placeholder="輸入是非題，例如：是衣服嗎？" onkeydown="if(event.key==='Enter')soupSend('q')"></div>
+      <div class="soup-btns"><button class="btn gold" onclick="soupSend('q')">問問題</button>
+      <button class="btn" id="soupAnsBtn" ${s.triesLeft===0?'disabled':''} onclick="soupSend('a')">${s.triesLeft===0?'作答機會用完':`我要作答（剩 ${s.triesLeft ?? 3} 次）`}</button></div>`}`;
 }
 // 對話內容：伺服器回來的紀錄＋自己剛送出、還在等回答的（先顯示「…」）
 let SOUP_PEND = [];
 function soupChatHTML(s){
   const log = (s.solves||[]).slice().sort((a,b)=>a.ts-b.ts);
-  const html = log.map(g=>`<div class="bub me">${esc(g.g)}</div><div class="bub sys ${g.ok?'ok':''}">${g.ok?`答對了！社會科數字 ${esc(s.digit||'')}`:esc(g.r||'無關')}</div>`).join('')
-    + SOUP_PEND.map(t=>`<div class="bub me">${esc(t)}</div><div class="bub sys wait">…</div>`).join('');
-  return html || '<p class="muted" style="text-align:center;margin:0">問是非題，或直接打出真相</p>';
+  const me = (k,t) => k==='a' ? `<div class="bub me ans"><small>作答</small>${esc(t)}</div>` : `<div class="bub me">${esc(t)}</div>`;
+  const html = log.map(g=>`${me(g.k,g.g)}<div class="bub sys ${g.ok?'ok':''}">${g.ok?`還原湯底了！社會科數字 ${esc(s.digit||'')}`:esc(g.r||'')}</div>`).join('')
+    + SOUP_PEND.map(x=>`${me(x.k,x.t)}<div class="bub sys wait">…</div>`).join('');
+  return html || '<p class="muted" style="text-align:center;margin:0">先問是非題找線索，想通了再按「我要作答」</p>';
 }
 // 只更新對話和狀態，不動輸入框（手機鍵盤不會收起來）；回傳 false＝要整頁重畫
 function soupPatch(){
@@ -2656,17 +2663,21 @@ function soupPatch(){
   if(!s.started || s.solved || s.end || left===0){ document.activeElement?.blur?.(); render(); return true; }
   const nearEnd = c.scrollHeight - c.scrollTop - c.clientHeight < 40;
   c.innerHTML = soupChatHTML(s);
+  const ab=document.getElementById('soupAnsBtn'); if(ab){ ab.disabled = s.triesLeft===0; ab.textContent = s.triesLeft===0 ? '作答機會用完' : `我要作答（剩 ${s.triesLeft ?? 3} 次）`; }
   if(nearEnd) c.scrollTop = c.scrollHeight;
   return true;
 }
 function soupScrollEnd(){ const c=document.getElementById('soupChat'); if(c && tab==='soup') c.scrollTop = c.scrollHeight; }
 let SOUPING = false;
-async function soupSolve(){
+async function soupSend(k){
   const i=document.getElementById('soupG'), g=(i?.value||'').trim();
-  if(!g){ toast('請輸入問題或答案'); return; }
+  if(!g){ toast(k==='a' ? '請把整個故事打出來再按作答' : '請輸入是非題'); i?.focus(); return; }
+  if(k==='a' && !confirm(`確定用這段作答嗎？（剩 ${(S.mySoup||{}).triesLeft ?? 3} 次）
+
+${g}`)) return;
   if(SOUPING) return; SOUPING=true;
-  i.value=''; SOUP_PEND.push(g); soupPatch(); soupScrollEnd();
-  const r = await api('soupSolve', {g}, {quiet:true}); SOUPING=false; SOUP_PEND=[];
+  i.value=''; SOUP_PEND.push({k, t:g}); soupPatch(); soupScrollEnd();
+  const r = k==='a' ? await api('soupSolve', {g}, {quiet:true}) : await api('soupAsk', {q:g}, {quiet:true}); SOUPING=false; SOUP_PEND=[];
   if(!r.ok){ if(i && !i.value) i.value=g; toast('✕ '+(r.msg||'送出失敗，請再試一次')); soupPatch(); return; }
   if(r.correct){ await refresh(true); render(); soupScrollEnd(); return; }
   soupPatch(); soupScrollEnd();
@@ -2712,7 +2723,7 @@ function fireRow(x){
 }
 function soupRow(x){
   const s=S.soup[x.c], st=soupState(x.c), open=ss.soupOpen===x.c;
-  const log = s ? (s.solves||[]).map(g=>({ts:g.ts, h:`${esc(g.g)} → <b>${g.ok?'✅ 答對':esc(g.r||'無關')}</b>`})).sort((a,b)=>a.ts-b.ts) : [];
+  const log = s ? (s.solves||[]).map(g=>({ts:g.ts, h:`${g.k==='a'?'【作答】':''}${esc(g.g)} → <b>${g.ok?'✅ 還原':esc(g.r||'')}</b>`})).sort((a,b)=>a.ts-b.ts) : [];
   return `<div class="card solo-row"><div class="solo-when">${x.t!=null?`${hm(x.t)}～${hm(x.t+SLOT_MIN)}　`:''}<b>${nm(x.c)}</b></div>
     <div class="row" style="justify-content:center;margin-top:6px"><span class="chip ${st.k}">${st.t}</span>${s?`<span class="muted">送出 ${(s.solves||[]).length} 次</span><button class="btn ghost sm" onclick="ss.soupOpen=ss.soupOpen===${x.c}?null:${x.c};render()">${open?'收起紀錄':'看紀錄'}</button>`:''}</div>
     ${open?`<div class="muted" style="margin-top:8px;line-height:1.8">${log.length?log.map(l=>`<div>${clock(l.ts)}　${l.h}</div>`).join(''):'還沒有作答'}</div>`:''}</div>`;
