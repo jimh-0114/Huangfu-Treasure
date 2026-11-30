@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#b02e24">
 <title>黃府大戲解題平台</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    黃府大戲．解密尋印 —— 傳藝古宅 × 科技線稿
@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 17px/1.65 "Noto Sans TC","Microsoft JhengHei",sans-serif;
+body{margin:0;color:var(--ink);font:400 17px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
   background:var(--lattice),radial-gradient(ellipse 80% 50% at 50% 0,#fbf6ec,transparent 70%),var(--page);background-attachment:fixed}
 button,input,select{font:inherit}
 h1,h2,h3{font-family:var(--serif);letter-spacing:2px}
@@ -1078,11 +1078,20 @@ var ENGINE = (function(){
   // 公開給所有裝置看的資料：不含密碼、發題設定、後台密碼
   // 各題引言（印在 QR Code 紙上用，不是祕密）
   function soupIntros(S){ var o = {}, q = S.soupQ || {}; for(var v in q) o[v] = q[v].intro || ''; return o; }
-  function pub(S, me, src){
-    var now = Date.now();
-    var o = {settings:{guessTable:S.settings.guessTable, hunt:S.settings.hunt, testMode:!!S.settings.testMode},
-             results:S.results, box:S.box, hunt:S.hunt, extra:S.extra, extraAll:+S.extraAll||0, soup:soupPub(S), soupIntro:soupIntros(S), copy:S.copy||{}, now:now, mine:[]};
+  // full：工作人員／關主才拿全部戲班的資料；戲班只拿自己的（每支手機每幾秒要下載一次，越小越順）
+  // cv：手機上已有的文案版本，一樣就不重送文案
+  function copyVer(c){ var s = JSON.stringify(c||{}), h = 0; for(var i=0;i<s.length;i++){ h = (h*31 + s.charCodeAt(i)) | 0; } return s.length + '.' + h; }
+  function pub(S, me, src, opt){
+    opt = opt || {};
+    var now = Date.now(), full = opt.full !== false, cv = copyVer(S.copy);
+    var o = {settings:{guessTable:S.settings.guessTable, hunt:full ? S.settings.hunt : [], testMode:!!S.settings.testMode},
+             results:S.results, box:S.box, hunt:S.hunt, extra:S.extra, extraAll:+S.extraAll||0, soup:full ? soupPub(S) : {}, soupIntro:full ? soupIntros(S) : {}, cv:cv, now:now, mine:[]};
+    if(opt.cv !== cv) o.copy = S.copy || {};
     me = teamOfCode(S, me);
+    if(!full){
+      var only = function(m){ var x = {}; if(me && m && m[me]!==undefined) x[me] = m[me]; return x; };
+      o.box = only(S.box); o.hunt = only(S.hunt);
+    }
     if(me===TEST){
       o.test = true;
       // 測試帳號：每關一題，題號照網頁上選的戲班（1～20，預設第 1 戲班）；土關解出湯底才出現數字
@@ -1305,7 +1314,8 @@ var ENGINE = (function(){
   function closeIfOut(S, c, now){ var b=S.box[c]; if(b && b.status==='playing' && b.guesses.length>=allowed(S,c)){ b.status='failed'; b.end=now; } }
 
   return {run:run, pub:pub, validCode:validCode, ELEMS:ELEMS, DUEL:DUEL, teamOf:teamOf, okTeam:okTeam, res:res,
-          parseKeys:parseKeys, hit:hit, norm:norm, SOUP_LIMIT:SOUP_LIMIT};
+          parseKeys:parseKeys, hit:hit, norm:norm, SOUP_LIMIT:SOUP_LIMIT,
+          isStaff:isStaff, stationOf:stationOf};
 })();
 
 /* ===== 資料：連上 Google 試算表（GAS）；API_URL 空白時是本機示範模式 ===== */
@@ -1351,6 +1361,7 @@ function applyCopy(){
 function applyState(st){
   if(!st) return;
   if(st.copy){ S.copy = st.copy; applyCopy(); }
+  if(st.cv && st.copy) S.cv = st.cv;
   S.results = {...DEFAULTS().results, ...st.results};
   const keep = HUNT_PENDING && typeof MY==='number' ? S.hunt[MY] : null;
   S.box = st.box||{}; S.hunt = st.hunt||{}; if(keep) S.hunt[MY] = keep;
@@ -1362,8 +1373,11 @@ function applyState(st){
   if(typeof MY==='number') MINE_READY = true;
   S.settings.testMode = !!st.settings.testMode; S.settings.guessTable = st.settings.guessTable; S.settings.hunt = st.settings.hunt;
 }
+// LASTV：上次拿到的資料版本；1 分鐘內有拿過完整資料，自動更新就帶版本去問「有沒有變」
+let LASTV = '', LAST_FULL = 0;
 async function api(action, p={}, opt={}){
-  const body = {action, pin:PIN, code:CODE, src:TEST_SRC, ...p}, started = Date.now();
+  const body = {action, pin:PIN, code:CODE, src:TEST_SRC, cv:S.cv||'', ...p}, started = Date.now();
+  if(action==='state' && opt.silent && !opt.force && LASTV && Date.now()-LAST_FULL < 60000) body.v = LASTV;
   let r;
   try{
     if(REMOTE){
@@ -1382,7 +1396,12 @@ async function api(action, p={}, opt={}){
     if(!opt.silent) toast('⚠ 連線失敗，請確認網路後再試一次');
     return {ok:false, msg:'連線失敗'};
   }
-  if(r.state && !(opt.silent && (PENDING || started < LASTWRITE))){ applyState(r.state); if(REMOTE) try{ localStorage.setItem(SNAPKEY, JSON.stringify({code:CODE, state:r.state})); }catch(e){} }
+  if(r.same){ if(r.now) SKEW = r.now - Date.now(); return r; }   // 資料沒變：什麼都不用做
+  if(r.state && !(opt.silent && (PENDING || started < LASTWRITE))){
+    applyState(r.state);
+    if(r.v){ LASTV = r.v; LAST_FULL = Date.now(); }
+    if(REMOTE) try{ localStorage.setItem(SNAPKEY, JSON.stringify({code:CODE, state:{...r.state, copy:S.copy, cv:S.cv}})); }catch(e){}
+  }
   if(r.teams) S.settings.teams = r.teams;
   if(!r.ok && r.msg && !opt.quiet && !opt.silent) toast('✕ '+r.msg);
   return r;
@@ -1403,9 +1422,10 @@ async function refresh(force){
   try{ return await REFRESHING; } finally { REFRESHING = null; }
 }
 async function refresh1(force){
-  const r = await api('state', {}, {silent:true});
+  const r = await api('state', {}, {silent:true, force});
   if(!r.ok){ FAILS++; return; }
   FAILS = 0;
+  if(r.same) return;
   const sig = JSON.stringify([S.results,S.box,S.hunt,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.hunt,S.settings.testMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
   if(force || sig!==LASTSIG){
     if(canRerender()){ LASTSIG = sig; render(); }
@@ -1902,8 +1922,8 @@ function staffAsk(){
     <button class="btn sm" onclick="staffEnter()">進入後台</button><span id="pkErr" style="color:#a8261d;font-size:15px"></span>`;
   document.getElementById('pkpin').focus();
 }
-function setPin(v){ PIN=v; try{ v ? localStorage.setItem(PINKEY,v) : localStorage.removeItem(PINKEY); sessionStorage.removeItem(PINKEY); }catch(e){} }
-function setCode(v){ CODE=v; try{ v ? localStorage.setItem(CODEKEY,v) : localStorage.removeItem(CODEKEY); }catch(e){} }
+function setPin(v){ PIN=v; LASTV=''; try{ v ? localStorage.setItem(PINKEY,v) : localStorage.removeItem(PINKEY); sessionStorage.removeItem(PINKEY); }catch(e){} }
+function setCode(v){ CODE=v; LASTV=''; try{ v ? localStorage.setItem(CODEKEY,v) : localStorage.removeItem(CODEKEY); }catch(e){} }
 function setRole(r){ if(r && r.testLogin) ss.testLogin = r.testLogin; ss.myStation = r && r.role==='station' ? r.el : null; try{ ss.myStation ? localStorage.setItem('huangfu-station', ss.myStation) : localStorage.removeItem('huangfu-station'); }catch(e){} }
 try{ ss.myStation = localStorage.getItem('huangfu-station') || sessionStorage.getItem('huangfu-station') || null; }catch(e){}
 // 登出：工作人員與戲班共用；右上角「登出」按鈕會先問一次
@@ -2057,10 +2077,10 @@ async function sendAns(el, ver){
 function vQuiz(){
   if(typeof MY!=='number') return '';
   const mine = S.mine || [];
-  if(!mine.length) return `${taskCards()}<div class="card empty-state"><h2 class="sec">我的題目</h2>
+  if(!mine.length) return `${taskCards(true)}<div class="card empty-state"><h2 class="sec">我的題目</h2>
     <div class="big">🎁</div><p class="muted">${TH('我的題目-還沒有題目')}</p></div>`;
   const order = ['金','木','水','火','土'];
-  return `${taskCards()}<div class="card"><h2 class="sec">我的題目</h2>
+  return `${taskCards(true)}<div class="card"><h2 class="sec">我的題目</h2>
     <p class="muted" style="text-align:center;margin-top:-8px">${ttNo(MY)!==null?`🧪 測試戲班 ${ttNo(MY)}：照第 ${ttNo(MY)} 戲班的題目，贏的關卡才會出現`:isTest(MY)?`🧪 測試帳號：每關一題，照第 ${TEST_SRC} 戲班的題號；要換戲班，到「闖關行程」上方選`:'算出每一關的數字，就是寶箱密碼的其中一位'}</p></div>
     ${mine.slice().sort((a,b)=>order.indexOf(a.el)-order.indexOf(b.el) || a.ver-b.ver).map(m=>{ const q=m.q||{};
       return `<div class="card q-card e${m.el}">
@@ -2599,9 +2619,12 @@ function taskOpen(el){
 }
 const slotTxt = el => { if(preview()) return '1 月 15 日活動當天'; const sl=soloOf(el, rtOf()); return sl ? hm(sl.t) : ''; };
 const taskSig = () => typeof MY==='number' ? ['火','土'].map(e=>taskOpen(e)?1:0).join('') : '';
-function taskCards(){
+// quiz＝「我的題目」：做完的關卡下面已經有結果，上面的任務卡就不重複顯示
+function taskCards(quiz){
   if(typeof MY!=='number') return '';
-  const html = (taskOpen('火')?fireCard():'') + (taskOpen('土')?soupCard():'');
+  const ms=S.mySoup||{}, soupDone = !!(ms.solved || ms.end || (ms.started && soupLeftOf(ms)===0));
+  const fire = taskOpen('火') && !(quiz && res('火',MY)?.win), soup = taskOpen('土') && !(quiz && soupDone);
+  const html = (fire?fireCard():'') + (soup?soupCard():'');
   return html ? `<div class="task-wrap">${html}</div>` : '';
 }
 const SOUP_RULES = [];   // 由 applyCopy() 從文案填入
