@@ -812,7 +812,11 @@ main[data-tab=box]{max-width:1240px}
 .soup-top{position:sticky;top:var(--navh,0px);z-index:30;margin-bottom:10px;box-shadow:0 8px 16px -10px rgba(0,0,0,.4)}
 .soup-ttl{font-size:17px;color:var(--ec)}.soup-face{margin-top:8px;font-size:17px;line-height:1.7;max-height:34vh;overflow:auto}
 .soup-st{font-size:15px}.soup-st b{font-size:20px;font-variant-numeric:tabular-nums}.soup-st.win{color:#1d6b3a}.soup-st.lose{color:#a8261d}
-.soup-chat{display:flex;flex-direction:column;gap:8px;min-height:120px;max-height:46vh;overflow:auto}
+.soup-chat{display:flex;flex-direction:column;gap:8px;min-height:64px;max-height:40vh;overflow:auto;justify-content:flex-start}
+.soup-box .soup-input{margin:12px 0 10px}.soup-box .soup-btns{margin:0}
+.soup-box .soup-input input{border:2px solid var(--ec,#8a5f2e);background:#fff;font-size:17px;padding:12px}
+#soupAnsBtn{flex-direction:column;line-height:1.2}.soup-left{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:2px}
+.soup-lbl{display:block;color:var(--ec,#8a5f2e);margin-bottom:8px}
 .bub{max-width:80%;padding:8px 12px;border-radius:14px;line-height:1.6;overflow-wrap:anywhere}
 .bub.me{align-self:flex-end;background:#8e1f17;color:#fff;border-bottom-right-radius:4px}
 .bub.sys{align-self:flex-start;background:#efe3d0;color:#3a2410;border-bottom-left-radius:4px}.bub.sys.ok{background:#d9efdf;color:#1d6b3a;font-weight:700}
@@ -2665,11 +2669,13 @@ function vSoup(){
       <div class="soup-face">${s.face?nl2br(s.face):'（題目還沒設定，請找工作人員）'}</div>
       <button class="btn ghost sm" style="margin-top:6px" onclick="showSoupRules()">看規則</button></div>
     ${done && s.answer ? `<div class="card soup-ans"><b>湯底（真相）</b><p>${nl2br(s.answer)}</p></div>` : ''}
-    <div class="card soup-chat" id="soupChat">${soupChatHTML(s)}</div>
-    ${done?'':`<div class="soup-input"><input type="text" id="soupG" maxlength="300" placeholder="輸入是非題，例如：是衣服嗎？" onkeydown="if(event.key==='Enter')soupSend('q')"></div>
+    ${done ? ((s.solves||[]).length ? `<div class="card soup-box e土"><b class="soup-lbl">提問紀錄</b><div class="soup-chat" id="soupChat">${soupChatHTML(s)}</div></div>` : '')
+    : `<div class="card soup-box e土"><div class="soup-chat" id="soupChat">${soupChatHTML(s)}</div>
+      <div class="soup-input"><input type="text" id="soupG" maxlength="300" placeholder="✏️ 在這裡打字，例如：是衣服嗎？" onkeydown="if(event.key==='Enter')soupSend('q')"></div>
       <div class="soup-btns"><button class="btn gold" onclick="soupSend('q')">問問題</button>
-      <button class="btn" id="soupAnsBtn" ${s.triesLeft===0?'disabled':''} onclick="soupSend('a')">${s.triesLeft===0?'作答機會用完':`我要作答（剩 ${s.triesLeft ?? 3} 次）`}</button></div>`}`;
+      <button class="btn" id="soupAnsBtn" ${s.triesLeft===0?'disabled':''} onclick="soupSend('a')">${soupAnsLbl(s)}</button></div></div>`}`;
 }
+const soupAnsLbl = s => s.triesLeft===0 ? '作答機會用完' : `我要作答<small class="soup-left">剩 ${s.triesLeft ?? 3} 次</small>`;
 // 對話內容：伺服器回來的紀錄＋自己剛送出、還在等回答的（先顯示「…」）
 let SOUP_PEND = [];
 function soupChatHTML(s){
@@ -2677,7 +2683,7 @@ function soupChatHTML(s){
   const me = (k,t) => k==='a' ? `<div class="bub me ans"><small>作答</small>${esc(t)}</div>` : `<div class="bub me">${esc(t)}</div>`;
   const html = log.map(g=>`${me(g.k,g.g)}<div class="bub sys ${g.ok?'ok':''}">${g.ok?`還原湯底了！社會科數字 ${esc(s.digit||'')}`:esc(g.r||'')}</div>`).join('')
     + SOUP_PEND.map(x=>`${me(x.k,x.t)}<div class="bub sys wait">…</div>`).join('');
-  return html || '<p class="muted" style="text-align:center;margin:0">先問是非題找線索，想通了再按「我要作答」</p>';
+  return html || '<p class="muted" style="text-align:center;margin:0">在下面的框框打一個是非題，按「問問題」<br>想通了再按「我要作答」</p>';
 }
 // 只更新對話和狀態，不動輸入框（手機鍵盤不會收起來）；回傳 false＝要整頁重畫
 function soupPatch(){
@@ -2686,7 +2692,7 @@ function soupPatch(){
   if(!s.started || s.solved || s.end || left===0){ document.activeElement?.blur?.(); render(); return true; }
   const nearEnd = c.scrollHeight - c.scrollTop - c.clientHeight < 40;
   c.innerHTML = soupChatHTML(s);
-  const ab=document.getElementById('soupAnsBtn'); if(ab){ ab.disabled = s.triesLeft===0; ab.textContent = s.triesLeft===0 ? '作答機會用完' : `我要作答（剩 ${s.triesLeft ?? 3} 次）`; }
+  const ab=document.getElementById('soupAnsBtn'); if(ab){ ab.disabled = s.triesLeft===0; ab.innerHTML = soupAnsLbl(s); }
   if(nearEnd) c.scrollTop = c.scrollHeight;
   return true;
 }
