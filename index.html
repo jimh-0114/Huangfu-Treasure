@@ -800,6 +800,7 @@ main[data-tab=box]{max-width:1240px}
 .soup-box .soup-input{margin:12px 0 10px}.soup-box .soup-btns{margin:0}
 .soup-box .soup-input input{border:2px solid var(--ec,#8a5f2e);background:#fff;font-size:17px;padding:12px}
 #soupAnsBtn{flex-direction:column;line-height:1.2}.soup-left{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:2px}
+.bub-cmp{align-self:flex-start;font-size:12px;color:#7a5a32;background:#f6ecd6;border-radius:8px;padding:3px 8px;margin-top:-4px}
 .soup-lbl{display:block;color:var(--ec,#8a5f2e);margin-bottom:8px}
 .bub{max-width:80%;padding:8px 12px;border-radius:14px;line-height:1.6;overflow-wrap:anywhere}
 .bub.me{align-self:flex-end;background:#8e1f17;color:#fff;border-bottom-right-radius:4px}
@@ -1039,6 +1040,14 @@ var ENGINE = (function(){
     o.triesLeft = Math.max(0, SOUP_TRIES - soupTries(s));
     return o;
   }
+  // 關鍵字判斷：判定關鍵點全中＝還原；不然查「土關-問答」，沒對到回「換個問法試試」
+  function soupKw(S,c,src,q){
+    var v = soupVer(S,c,src), keys = parseKeys(((S.soupQ||{})[v]||{}).keys);
+    if(keys.length && hit(q, keys)) return {v:v, solved:true, ans:''};
+    var list = (S.soupQA||{})[v] || [], ans = '換個問法試試';
+    for(var i=0;i<list.length;i++){ var g = parseKeys(list[i].k); if(g.length && hit(q, g)){ ans = String(list[i].r||'').trim() || '是'; break; } }
+    return {v:v, solved:false, ans:ans};
+  }
   // 給所有裝置看的海龜湯紀錄（不含數字）
   function soupPub(S){
     var o = {}, sp = S.soup || {};
@@ -1063,7 +1072,7 @@ var ENGINE = (function(){
   function pub(S, me, src, opt){
     opt = opt || {};
     var now = Date.now(), full = opt.full !== false, cv = copyVer(S.copy);
-    var o = {settings:{guessTable:S.settings.guessTable, testMode:!!S.settings.testMode},
+    var o = {settings:{guessTable:S.settings.guessTable, soupMode:S.settings.soupMode==='ai'?'ai':'kw', testMode:!!S.settings.testMode},
              results:S.results, box:S.box, extra:S.extra, extraAll:+S.extraAll||0, soup:full ? soupPub(S) : {}, soupIntro:full ? soupIntros(S) : {}, cv:cv, now:now, mine:[]};
     if(opt.cv !== cv) o.copy = S.copy || {};
     me = teamOfCode(S, me);
@@ -1167,21 +1176,19 @@ var ENGINE = (function(){
         var q = String(p.q||'').trim().slice(0,300);
         if(!norm(q)) return {ok:false, msg:'請輸入問題'};
         // 不分問問題、作答：湯底關鍵點全部講到就算解開，不限次數
-        var vq = soupVer(S,c,p.src), kq = parseKeys(((S.soupQ||{})[vq]||{}).keys);
-        s.solves = s.solves || [];
-        if(kq.length && hit(q, kq)){
-          s.solves.push({g:q, ok:true, r:'', ts:now, k:'q'});
+        var kwr = soupKw(S,c,p.src,q), vq = kwr.v;
+        // AI 模式：GAS 在排隊寫入前已經問過 Gemini（p.__ai）；AI 出錯就退回關鍵字
+        var ai = p.__ai, useAI = !!(ai && !ai.err);
+        var okk = useAI ? !!ai.solved : kwr.solved, ans = okk ? '' : (useAI ? ai.reply : kwr.ans);
+        var ent = {g:q, ok:okk, r:ans, ts:now, k:'q'};
+        if(ai){ ent.m = useAI ? 'ai' : 'kw'; ent.kw = kwr.solved ? '還原' : kwr.ans; ent.ai = ai.err ? ('出錯：' + ai.err) : (ai.solved ? '還原' : ai.reply); if(ai.ms) ent.ms = ai.ms; }
+        s.solves = s.solves || []; s.solves.push(ent);
+        if(okk){
           s.solved = true; s.end = now; s.digit = soupDigit(S,vq);
           S.results['土'] = S.results['土'] || {};
           S.results['土'][c] = {win:true, ts:now};
           return {ok:true, dirty:true, correct:true};
         }
-        var list = (S.soupQA||{})[vq] || [], ans = '換個問法試試';
-        for(var i=0;i<list.length;i++){
-          var g = parseKeys(list[i].k);
-          if(g.length && hit(q, g)){ ans = String(list[i].r||'').trim() || '是'; break; }
-        }
-        s.solves = s.solves || []; s.solves.push({g:q, ok:false, r:ans, ts:now, k:'q'});
         return {ok:true, dirty:true, r:ans};
       }
       case 'soupSolve': {
@@ -1272,6 +1279,7 @@ var ENGINE = (function(){
           }
           case 'resetBox': delete S.box[+p.target]; break;
           case 'resetFire': if(S.results['火']) delete S.results['火'][+p.target]; break;
+          case 'soupMode': S.settings.soupMode = p.mode==='ai' ? 'ai' : 'kw'; break;
           case 'resetSoup': delete S.soup[+p.target]; if(S.results['土']) delete S.results['土'][+p.target]; break;
           case 'resetAll': S.results={金:{},木:{},水:{},火:{},土:{}}; S.box={}; S.extra={}; S.extraAll=0; S.answers={}; S.soup={}; break;
           case 'resetAnswers': if(S.answers) delete S.answers[+p.target]; break;
@@ -1292,7 +1300,7 @@ var ENGINE = (function(){
   function closeIfOut(S, c, now){ var b=S.box[c]; if(b && b.status==='playing' && b.guesses.length>=allowed(S,c)){ b.status='failed'; b.end=now; } }
 
   return {run:run, pub:pub, validCode:validCode, ELEMS:ELEMS, DUEL:DUEL, teamOf:teamOf, okTeam:okTeam, res:res,
-          parseKeys:parseKeys, hit:hit, norm:norm, SOUP_LIMIT:SOUP_LIMIT,
+          parseKeys:parseKeys, hit:hit, norm:norm, SOUP_LIMIT:SOUP_LIMIT, soupVer:soupVer, isTestC:isTestC,
           isStaff:isStaff, stationOf:stationOf};
 })();
 
@@ -1348,7 +1356,7 @@ function applyState(st){
   S.mine = st.mine||[];
   if(typeof MY==='number' && MINE_READY && after > before) toast('🎁 收到新題目！請到「我的題目」查看');
   if(typeof MY==='number') MINE_READY = true;
-  S.settings.testMode = !!st.settings.testMode; S.settings.guessTable = st.settings.guessTable;
+  S.settings.testMode = !!st.settings.testMode; S.settings.guessTable = st.settings.guessTable; S.settings.soupMode = st.settings.soupMode||'kw';
 }
 // LASTV：上次拿到的資料版本；1 分鐘內有拿過完整資料，自動更新就帶版本去問「有沒有變」
 let LASTV = '', LAST_FULL = 0;
@@ -1403,7 +1411,7 @@ async function refresh1(force){
   if(!r.ok){ FAILS++; return; }
   FAILS = 0;
   if(r.same) return;
-  const sig = JSON.stringify([S.results,S.box,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.testMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
+  const sig = JSON.stringify([S.results,S.box,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.soupMode,S.settings.testMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
   if(force || sig!==LASTSIG){
     if(canRerender()){ LASTSIG = sig; render(); }
     else if(tab==='soup' && soupPatch()) LASTSIG = sig;   // 正在海龜湯輸入框打字：只更新對話，不關鍵盤
@@ -2233,6 +2241,10 @@ function vAdmin(){
     <div class="row" style="margin-top:10px"><button class="btn" onclick="savePw()">儲存</button></div></div>
 
   <div class="card"><h3>${ic('soup')}土關海龜湯</h3>
+    <div class="row" style="align-items:center;gap:10px;margin-bottom:10px"><b>判定方式</b><div class="seg">
+      <button class="${st.soupMode!=='ai'?'on':''}" onclick="setSoupMode('kw')">關鍵字</button>
+      <button class="${st.soupMode==='ai'?'on':''}" onclick="setSoupMode('ai')">AI（Gemini）</button></div></div>
+    <div class="muted" style="margin-bottom:8px">${st.soupMode==='ai'?'AI 模式：每句話交給 Gemini 判斷，AI 出錯會自動改用關鍵字。紀錄裡兩種判斷都會記下來；測試戲班的對話會直接顯示對照。':'關鍵字模式：照「土關-海龜湯」判定欄和「土關-問答」分頁回答。'}</div>
     <div class="muted">海龜湯題目都在試算表「土關-海龜湯」分頁填（由上往下題目 1～10，照「戲班設定」的「社」欄發題；判定關鍵字要全部出現才算對，不管順序），是非題的回答在「土關-問答」分頁（沒對到回「無關」）。每班一組 4 位數土關密碼（「戲班設定」土關密碼欄，或上面表格），密碼卡連引言一起印；輸入密碼先看規則，按「確定」才開始計時 5 分鐘；同一班每個人都可以輸入，不會重新計時。測試戲班 1～6 的土關密碼是 0001～0006。</div>
     <div class="row" style="margin-top:10px"><button class="btn" onclick="printQR()">🖨 列印 20 班土關密碼卡</button><button class="btn ghost" onclick="ss.sub='reg';ss.station='土';render()">看各班海龜湯紀錄</button></div></div>
 
@@ -2294,6 +2306,7 @@ function savePw(){
   }
   adminOp('teams', {teams}, '各戲班密碼與發題設定已更新');
 }
+function setSoupMode(m){ if(m===(S.settings.soupMode||'kw')) return; adminOp('soupMode', {mode:m}, m==='ai'?'海龜湯改用 AI 判斷':'海龜湯改用關鍵字判斷'); }
 function saveTable(){ adminOp('guessTable', {table:[0,1,2,3,4,5].map(w=>Math.max(0,parseInt(document.getElementById('gt'+w).value)||0))}, '次數表已更新'); }
 function adjAll(d){
   if(!confirm(`確定讓全部 20 個戲班的可猜次數 ${d>0?'+':'−'}1？`)) return;
@@ -2448,12 +2461,14 @@ function vSoup(){
       <div class="soup-input"><input type="text" id="soupG" maxlength="300" placeholder="✏️ 在這裡打字，例如：是衣服嗎？" onkeydown="if(event.key==='Enter')soupSend()"></div>
       <div class="soup-btns one"><button class="btn gold" onclick="soupSend()">送出</button></div></div>`}`;
 }
+// AI 模式時兩種判斷的對照（測試戲班對話、關主紀錄用）
+const soupCmp = g => g.ai===undefined ? '' : `<div class="bub-cmp">${g.m==='ai'?'採用 AI':'AI 出錯，採用關鍵字'}｜AI：${esc(g.ai)}｜關鍵字：${esc(g.kw)}${g.ms?`｜${(g.ms/1000).toFixed(1)} 秒`:''}</div>`;
 // 對話內容：伺服器回來的紀錄＋自己剛送出、還在等回答的（先顯示「…」）
 let SOUP_PEND = [];
 function soupChatHTML(s){
   const log = (s.solves||[]).slice().sort((a,b)=>a.ts-b.ts);
   const me = (k,t) => k==='a' ? `<div class="bub me ans"><small>作答</small>${esc(t)}</div>` : `<div class="bub me">${esc(t)}</div>`;
-  const html = log.map(g=>`${me(g.k,g.g)}<div class="bub sys ${g.ok?'ok':''}">${g.ok?`還原湯底了！社會科數字 ${esc(s.digit||'')}`:esc(g.r||'')}</div>`).join('')
+  const html = log.map(g=>`${me(g.k,g.g)}<div class="bub sys ${g.ok?'ok':''}">${g.ok?`還原湯底了！社會科數字 ${esc(s.digit||'')}`:esc(g.r||'')}</div>${isTest(MY)?soupCmp(g):''}`).join('')
     + SOUP_PEND.map(x=>`${me(x.k,x.t)}<div class="bub sys wait">…</div>`).join('');
   return html || '<p class="muted" style="text-align:center;margin:0">在下面的框框問是非題<br>想通了就直接打出整個故事，按「送出」</p>';
 }
@@ -2505,7 +2520,7 @@ function fireRow(x){
 }
 function soupRow(x){
   const s=S.soup[x.c], st=soupState(x.c), open=ss.soupOpen===x.c;
-  const log = s ? (s.solves||[]).map(g=>({ts:g.ts, h:`${g.k==='a'?'【作答】':''}${esc(g.g)} → <b>${g.ok?'✅ 還原':esc(g.r||'')}</b>`})).sort((a,b)=>a.ts-b.ts) : [];
+  const log = s ? (s.solves||[]).map(g=>({ts:g.ts, h:`${g.k==='a'?'【作答】':''}${esc(g.g)} → <b>${g.ok?'✅ 還原':esc(g.r||'')}</b>${g.ai!==undefined?`<br><small style="padding-left:4.5em">AI：${esc(g.ai)}｜關鍵字：${esc(g.kw)}${g.ms?`｜${(g.ms/1000).toFixed(1)} 秒`:''}</small>`:''}`})).sort((a,b)=>a.ts-b.ts) : [];
   return `<div class="card solo-row"><div class="solo-when">${x.t!=null?`${hm(x.t)}～${hm(x.t+SLOT_MIN)}　`:''}<b>${nm(x.c)}</b></div>
     <div class="row" style="justify-content:center;margin-top:6px"><span class="chip ${st.k}">${st.t}</span>${s?`<span class="muted">送出 ${(s.solves||[]).length} 次</span><button class="btn ghost sm" onclick="ss.soupOpen=ss.soupOpen===${x.c}?null:${x.c};render()">${open?'收起紀錄':'看紀錄'}</button>`:''}</div>
     ${open?`<div class="muted" style="margin-top:8px;line-height:1.8">${log.length?log.map(l=>`<div>${clock(l.ts)}　${l.h}</div>`).join(''):'還沒有作答'}</div>`:''}</div>`;
