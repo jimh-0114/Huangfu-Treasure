@@ -1072,7 +1072,7 @@ var ENGINE = (function(){
   function pub(S, me, src, opt){
     opt = opt || {};
     var now = Date.now(), full = opt.full !== false, cv = copyVer(S.copy);
-    var o = {settings:{guessTable:S.settings.guessTable, soupMode:S.settings.soupMode==='ai'?'ai':'kw', testMode:!!S.settings.testMode},
+    var o = {settings:{guessTable:S.settings.guessTable, soupMode:S.settings.soupMode==='ai'?'ai':'kw'},
              results:S.results, box:S.box, extra:S.extra, extraAll:+S.extraAll||0, soup:full ? soupPub(S) : {}, soupIntro:full ? soupIntros(S) : {}, cv:cv, now:now, mine:[]};
     if(opt.cv !== cv) o.copy = S.copy || {};
     me = teamOfCode(S, me);
@@ -1268,7 +1268,6 @@ var ENGINE = (function(){
         switch(p.op){
           case 'teams': x = checkTeams(p.teams||{}); if(x) return {ok:false, msg:x}; S.settings.teams = p.teams; break;
           case 'guessTable': S.settings.guessTable = (p.table||[]).slice(0,6).map(function(v){ return Math.max(0, parseInt(v,10)||0); }); break;
-          case 'testMode': S.settings.testMode = !!p.on; break;
           case 'adminPin': if(!String(p.newPin||'').trim()) return {ok:false, msg:'密碼不可空白'}; S.settings.pins.admin = String(p.newPin).trim(); break;
           case 'extra': S.extra[+p.target] = (+S.extra[+p.target]||0) + (+p.d||0); closeIfOut(S, +p.target, now); break;
           case 'extraAll': S.extraAll = (+S.extraAll||0) + (+p.d||0); for(var k=1;k<=20;k++) closeIfOut(S, k, now); break;
@@ -1356,7 +1355,7 @@ function applyState(st){
   S.mine = st.mine||[];
   if(typeof MY==='number' && MINE_READY && after > before) toast('🎁 收到新題目！請到「我的題目」查看');
   if(typeof MY==='number') MINE_READY = true;
-  S.settings.testMode = !!st.settings.testMode; S.settings.guessTable = st.settings.guessTable; S.settings.soupMode = st.settings.soupMode||'kw';
+  S.settings.guessTable = st.settings.guessTable; S.settings.soupMode = st.settings.soupMode||'kw';
 }
 // LASTV：上次拿到的資料版本；1 分鐘內有拿過完整資料，自動更新就帶版本去問「有沒有變」
 let LASTV = '', LAST_FULL = 0;
@@ -1411,7 +1410,7 @@ async function refresh1(force){
   if(!r.ok){ FAILS++; return; }
   FAILS = 0;
   if(r.same) return;
-  const sig = JSON.stringify([S.results,S.box,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.soupMode,S.settings.testMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
+  const sig = JSON.stringify([S.results,S.box,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.soupMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
   if(force || sig!==LASTSIG){
     if(canRerender()){ LASTSIG = sig; render(); }
     else if(tab==='soup' && soupPatch()) LASTSIG = sig;   // 正在海龜湯輸入框打字：只更新對話，不關鍵盤
@@ -1542,7 +1541,7 @@ function vStation(){
   if(!ss.station){
     return `<div class="card"><h2 class="sec">關主登記處</h2>
       <p class="muted" style="text-align:center;margin:-8px 0 12px">請點選你負責的關卡，進入後登記各場勝負</p>
-      <div class="row" style="justify-content:center;margin-bottom:16px"><button class="btn ${S.settings.testMode?'':'ghost'} sm" onclick="setTestMode(${!S.settings.testMode})">${ic('flask')} 測試模式：${S.settings.testMode?'開（關主只看到測試場）':'關'}</button><button class="btn line sm" onclick="clearAllTests()">🧹 清除全部測試資料</button></div>
+      <div class="row" style="justify-content:center;margin-bottom:16px"><button class="btn line sm" onclick="clearAllTests()">🧹 清除全部測試資料</button></div>
       <div class="grid g5">${ELEMS.map(e=>{const duel=DUEL.includes(e), n=duel?MATCHES.filter(m=>m.el===e && res(e,m.a)).length:soloDone(e).length, tot=duel?10:20;return `
         <button class="el-card e${e}" onclick="ss.station='${e}';render()">
           <div class="el-seal">${e}</div><div class="el-game" style="color:var(--ec);margin-bottom:8px">${titleOf(e)}<br><small>${STATIONS[e].game}</small></div>
@@ -1589,10 +1588,9 @@ function editGroup(e,id){
   ss.draft = {winner: ra ? (ra.win?m.a:m.b) : null};
   render();
 }
-// 各關關主：只看現在這一場（測試模式時照順序看測試場）
+// 各關關主：只看現在這一場（測試場另外列在最下面）
 function curMatch(e){
   if(!DUEL.includes(e)) return {m:null};
-  if(S.settings.testMode){ const l=TEST_MATCHES.filter(m=>m.el===e); return {m:l.find(m=>!res(e,m.a))||null, test:true}; }
   const d=nowD(), now=d.getHours()*60+d.getMinutes();
   const l=MATCHES.filter(m=>m.el===e).sort((x,y)=>x.t-y.t);
   const m=l.find(m=>m.t<=now && now<m.t+SLOT_MIN);
@@ -1603,15 +1601,16 @@ function curMatch(e){
 function vStationSolo(){
   const e=ss.myStation;
   if(!DUEL.includes(e)) return vSoloStatus(e, false);
-  const s=STATIONS[e], test=!!S.settings.testMode, cm=curMatch(e), cur=(cm.m||{}).id;
-  const list = test ? TEST_MATCHES.filter(m=>m.el===e) : MATCHES.filter(m=>m.el===e).sort((x,y)=>x.t-y.t);
+  const s=STATIONS[e], cm=curMatch(e), cur=(cm.m||{}).id;
+  const list = MATCHES.filter(m=>m.el===e).sort((x,y)=>x.t-y.t);
   const done = list.filter(m=>res(e,m.a)).length;
   // 關主只要看：現在這一場、點贏的隊；其他場次收起來
-  const head = `<div class="st-simple"><b>${e}關・${s.game}</b><span>${done} / ${list.length} 場</span>${test?'<span class="chip">測試模式</span>':''}</div>`;
+  const head = `<div class="st-simple"><b>${e}關・${s.game}</b><span>${done} / ${list.length} 場</span></div>`;
   const top = cm.m ? `<div class="st-label">${cm.next?`下一場 ${cm.m.h?hm(cm.m.t):''}`:'現在這一場'}</div>${soloRow(e,cm.m,cur)}<p class="muted" style="text-align:center;margin:4px 0 14px">點贏的那一隊；再點一次取消</p>`
     : `<div class="card" style="text-align:center">目前沒有要比的場次</div>`;
   const rest = list.filter(m=>m.id!==cur);
-  return `<div class="e${e} st-plain">${head}${top}<details class="st-all"><summary>全部場次（改登記）</summary>${rest.map(m=>soloRow(e,m,null)).join('')}</details></div>`;
+  return `<div class="e${e} st-plain">${head}${top}<details class="st-all"><summary>全部場次（改登記）</summary>${rest.map(m=>soloRow(e,m,null)).join('')}</details>
+    <div class="sub-sec">測試場（TEST1～TEST6，練習用、不列入成績）</div>${TEST_MATCHES.filter(m=>m.el===e).map(m=>soloRow(e,m,null)).join('')}</div>`;
 }
 function soloRow(e,m,cur){ const ra=res(e,m.a), w = ra ? (ra.win?m.a:m.b) : null, now = m.id===cur;
     return `<div class="card solo-row${now?' cur':''}" id="row-${m.id}">
@@ -1639,15 +1638,11 @@ async function soloWin(e,id,c){
   else render();
 }
 async function clearAllTests(){
-  if(!confirm('要清除全部測試資料嗎？\n・測試場勝負\n・測試戲班的寶箱、題目作答\n・並把測試模式切回「關」\n正式戲班的資料不會動。')) return;
+  if(!confirm('要清除全部測試資料嗎？\n・測試場勝負\n・測試戲班的寶箱、題目作答、火關、土關\n正式戲班的資料不會動。')) return;
   toast('清除中…');
   const r = await api('testReset'); if(!r.ok) return;
   for(const m of TEST_MATCHES){ if(res(m.el,m.a) || res(m.el,m.b)){ const x = await api('clear', {el:m.el, a:m.a, b:m.b}); if(!x.ok) return; } }
-  if(S.settings.testMode) await api('admin', {op:'testMode', on:false});
-  toast('測試資料已全部清除，測試模式已關'); render();
-}
-function setTestMode(on){
-  api('admin', {op:'testMode', on}).then(r=>{ if(r.ok){ toast(on?'測試模式已開：關主只會看到測試場':'測試模式已關：關主依時間看正式場次'); render(); } });
+  toast('測試資料已全部清除'); render();
 }
 async function saveResult(e,id){
   const m=matchById(id), d=ss.draft, loser = d.winner===m.a?m.b:m.a;
