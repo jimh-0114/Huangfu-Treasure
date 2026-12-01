@@ -1597,7 +1597,7 @@ function vStationSolo(){
   const head = `<div class="st-simple"><b>${e}關・${s.game}</b><span>${done} / ${list.length} 場</span></div>
     <div class="seg st-tabs"><button class="${test?'':'on'}" onclick="ss.stTab='real';render();window.scrollTo(0,0)">正式</button><button class="${test?'on':''}" onclick="ss.stTab='test';render();window.scrollTo(0,0)">測試</button></div>
     <p class="muted" style="text-align:center;margin:6px 0 12px">點贏的那一隊；再點一次取消</p>`;
-  const body = test ? `<div class="sub-sec">測試場（TEST1～TEST6，練習用、不列入成績）</div>${list.map(m=>soloRow(e,m,null)).join('')}`
+  const body = test ? list.map(m=>soloRow(e,m,null)).join('')
     : [1,2].map(h=>`<div class="sub-sec">${h===1?'上半場（第 1–10 戲班）':'下半場（第 11–20 戲班）'}</div>${list.filter(m=>m.h===h).map(m=>soloRow(e,m,null)).join('')}`).join('');
   return `<div class="e${e} st-plain">${head}${body}</div>`;
 }
