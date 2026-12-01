@@ -163,9 +163,6 @@ label.chk.sm{font-size:15px;padding:4px 0}
 .dash{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
 .dash>div>.card:last-child{margin-bottom:0}
 .dash-b{position:sticky;top:72px}
-[data-view=tablet] .dash-a,[data-view=tablet] .dash-b,[data-view=phone] .dash-a,[data-view=phone] .dash-b{display:contents}
-[data-view=tablet] .dash-b>*,[data-view=phone] .dash-b>*{order:1}
-[data-view=tablet] .dash .task-wrap,[data-view=phone] .dash .task-wrap{order:2}
 
 /* 時間軸 */
 .tl{position:relative}
@@ -429,7 +426,7 @@ input.slot.sin:focus{background:rgba(210,161,62,.18);border-bottom-color:var(--g
 [data-view=desktop] .map-box{min-width:0}
 
 /* ===== 平板 ===== */
-[data-view=tablet] .dash{display:flex;flex-direction:column;gap:20px}
+[data-view=tablet] .dash{grid-template-columns:minmax(0,1fr)}
 [data-view=tablet] .dash-b{position:static}
 [data-view=tablet] .g5{grid-template-columns:repeat(3,1fr)}
 [data-view=tablet] .g10{grid-template-columns:repeat(5,1fr)}
@@ -462,7 +459,7 @@ input.slot.sin:focus{background:rgba(210,161,62,.18);border-bottom-color:var(--g
 [data-view=phone] .hero-no b{font-size:30px}
 [data-view=phone] .hero h2{font-size:20px;letter-spacing:2px}
 [data-view=phone] .cd-bar{grid-template-columns:1fr}
-[data-view=phone] .dash{display:flex;flex-direction:column;gap:0}
+[data-view=phone] .dash{grid-template-columns:minmax(0,1fr);gap:0}
 [data-view=phone] .dash>div>.card:last-child{margin-bottom:18px}
 [data-view=phone] .dash-b{position:static}
 [data-view=phone] .g5{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -1938,14 +1935,14 @@ function showPicker(){
 }
 function itinerary(c){
   const sh=shopOf(c), h=halfOf(c);
-  const it=[{t:540,end:550,icon:'gate',title:'到傳藝入園（不集合說明）',place:'園區入口'}];
-  routeOf(c).forEach((r,i)=>it.push({t:r.t,end:r.t+SLOT_MIN,el:r.el,n:i+1,opp:r.opp,title:titleOf(r.el)+(r.opp?`（對第 ${r.opp} 戲班）`:r.el==='火'?'（拍照解題）':'（找關主拿土關密碼）'),place:placeOf(r.el)}));
+  const it=[{t:540,end:550,icon:'gate',title:'到傳藝入園',place:'園區入口'}];
+  routeOf(c).forEach((r,i)=>it.push({t:r.t,end:r.t+SLOT_MIN,el:r.el,n:i+1,opp:r.opp,title:titleOf(r.el),place:placeOf(r.el)}));
   it.push({t:BOX_T[h],end:BOX_T[h]+10,self:true,icon:'box',title:'五行鎖靈箱・線上解箱',place:'「線上寶箱」分頁',box:true});
   // 逛街＋楊麗花展：第一梯解寶箱後到 10:50 集合；第二梯入園後、開始闖關前
-  if(h===1) it.push({t:BOX_T[h]+1,end:GATHER,self:true,icon:'medal',title:'自由逛街（楊麗花展個人賽自由參加）',place:''});
-  else it.push({t:550,end:ROUND_START[h],icon:'medal',title:'自由逛街（楊麗花展個人賽自由參加，09:55 前到第 1 關）',place:''});
+  if(h===1) it.push({t:BOX_T[h]+1,end:GATHER,self:true,icon:'medal',title:'自由逛街',place:''});
+  else it.push({t:550,end:ROUND_START[h],icon:'medal',title:'自由逛街',place:''});
   it.push({t:GATHER,end:DEPART,icon:'bus',title:'集合上車',place:'園區入口'});
-  it.push({t:DEPART,end:720,icon:'bowl',title:'出發前往礁溪長榮（11:30 到、12:00 開席）',place:''});
+  it.push({t:DEPART,end:720,icon:'bowl',title:'出發前往礁溪長榮',place:''});
   return it.sort((a,b)=>a.t-b.t);
 }
 // 戲班「捷報」卡：戲班號碼、梯次、倒數、已拿到的線索
@@ -1996,7 +1993,7 @@ function mineTL(){
   }).join('');
   return `<div class="card"><div class="card-hd"><h2 class="ttl">今日行程</h2><span class="muted">${isTest(MY)?`照第 ${c} 戲班`:`第 ${c} 戲班`}</span></div>
     <div class="tl">${rows}</div>
-    <div class="tl-note">每段 9 分鐘（遊戲最多 7 分鐘＋換關 2 分鐘），全部同時換關｜火關到小九份拍照上傳；土關到魯班街找關主拿土關密碼輸入開始；提早結束就先到下一關旁邊等</div></div>`;
+</div>`;
 }
 
 function testReset(){ api('testReset').then(r=>{ if(r.ok){ toast('測試寶箱已重設'); render(); } }); }
@@ -2153,7 +2150,7 @@ function vMap(){
     <div class="muted map-hint">${myRoute?'照上方 ①→⑤ 的順序闖關；點上方順序，看這一關的時間和前後站':'點地圖上的金、木、水、火、土標記，看這一關的地點和各場時間'}</div>
   </div>`;
   if(!myRoute) return mineHero() + mapCard;
-  return `${mineHero()}<div class="dash"><div class="dash-a">${mapCard}${taskCards()}</div><div class="dash-b">${mineTL()}</div></div>`;
+  return `${mineHero()}<div class="dash"><div class="dash-a">${mapCard}</div><div class="dash-b">${mineTL()}</div></div>`;
 }
 // 放大地圖：複製目前的地圖與標記，開成全螢幕；zoom 是地圖寬度（螢幕寬的幾倍）
 let BMZ = 2;
