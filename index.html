@@ -865,7 +865,7 @@ const KEY = 'huangfu-treasure-v2';   // 本機示範模式的資料
 const ELEMS = ['金','木','水','火','土'];
 const DUEL = ['金','木','水'];                        // 對戰關卡：關主登記勝負
 // 網頁文案：預設文字寫在這裡，Google 試算表「網頁文案」分頁有填就用試算表的（空白＝用預設）
-const COPY_DEF = {"故事-標題":"黃府大戲．解密尋印","故事-第1段":"清道光年間，開蘭首位舉人黃纘緒先生興建之三合院宅第隆重落成，並順利重修文昌祠。黃舉人平生酷愛傳統戲曲，更是宜蘭戲曲的重要推手。為慶祝雙喜臨門並酬謝文昌帝君賜福，黃舉人特地於文昌祠廟埕搭設大戲台、盛大開筵，發帖邀請全台各大知名戲班前來會演祝賀。","故事-第2段":"然在大戲開演前夕，黃舉人最珍貴的「文魁舉人印信」以及壓軸戲班登台必備的「鎮班秘笈」，竟在熱鬧的傳藝街市中意外遺失！印信被鎖入黃舉人宅正廳的「五行鎖靈箱」中，唯有解開散落於園區五大勝景的「金、木、水、火、土」五行密碼，方能開啟寶箱。","下令-標題":"黃舉人特此下令","下令-內容":"「凡能踏遍街市、通過五行試煉，並以精準算式破解密碼取回印信與秘笈者，即可獨占鰲頭，擔任本場賀壽大戲之壓軸主演，並獲黃府重賞！」","故事-第3段":"各路戲班聞訊蜂擁而至，一場結合智力、體力與傳統文化的五行尋寶大戰，正式拉開序幕！","故事-按鈕":"接下黃府令，開始闖關","金關-名稱":"環環相扣","金關-遊戲":"滾鐵圈＋投壺","金關-地點":"月河廣場","木關-名稱":"三連及第","木關-遊戲":"九宮格","木關-地點":"逗陣廣場","水關-名稱":"當頭棒喝","水關-遊戲":"猜拳棍棒","水關-地點":"黃舉人宅前","火關-名稱":"學富五車","火關-遊戲":"拍照解題","火關-地點":"小九份","土關-名稱":"水落石出","土關-遊戲":"海龜湯","土關-地點":"魯班街","火關-說明":"到小九份拍一張照片上傳，網頁就會出現國文題目和算式。照片不檢查，有上傳就可以。","土關-掃描前說明":"到魯班街找土關關主，拿你們戲班的 QR Code，掃描後遊戲就會開始。","海龜湯規則-標題":"水落石出・海龜湯","海龜湯規則-1":"推理出這樁怪事背後的真相（湯底）","海龜湯規則-2":"在框框打字按「送出」：問是非題，我只回答「是」、「不是」、「是也不是」或「無關」，線索藏在魯班街","海龜湯規則-3":"限時 5 分鐘，每個人都可以用自己的手機看題目，但作答請用一支手機就好","海龜湯規則-4":"想通了就直接把整個故事打出來送出，說對了就還原湯底、取得土行密碼數字（不限次數）","我的題目-還沒有題目":"還沒有題目。金木水贏了、火關上傳照片後，那一關的題目就會出現在這裡；土關解出湯底直接給數字。","寶箱-步驟1標題":"五關都完成","寶箱-步驟1說明":"金木水關主登記勝負、火關上傳照片、土關結束，寶箱才會在這裡現身","寶箱-步驟2標題":"算出密碼數字","寶箱-步驟2說明":"每過一關，「我的題目」會出現那一關的題目（土關過關直接給數字），算出來的數字就是密碼其中一位","寶箱-步驟3標題":"{時間} 統一開始解箱","寶箱-步驟3說明":"網頁不會告訴你哪個數字放第幾位；輸入五個不重複的數字，系統會回覆幾 A 幾 B，直到猜中或次數用完","活動前-標題":"活動當天開放","活動前-日期":"1 月 15 日（五）","活動前-說明":"先看看地圖和闖關行程，題目與寶箱當天才會出現"};
+const COPY_DEF = {"故事-標題":"黃府大戲．解密尋印","故事-第1段":"清道光年間，開蘭首位舉人黃纘緒先生興建之三合院宅第隆重落成，並順利重修文昌祠。黃舉人平生酷愛傳統戲曲，更是宜蘭戲曲的重要推手。為慶祝雙喜臨門並酬謝文昌帝君賜福，黃舉人特地於文昌祠廟埕搭設大戲台、盛大開筵，發帖邀請全台各大知名戲班前來會演祝賀。","故事-第2段":"然在大戲開演前夕，黃舉人最珍貴的「文魁舉人印信」以及壓軸戲班登台必備的「鎮班秘笈」，竟在熱鬧的傳藝街市中意外遺失！印信被鎖入黃舉人宅正廳的「五行鎖靈箱」中，唯有解開散落於園區五大勝景的「金、木、水、火、土」五行密碼，方能開啟寶箱。","下令-標題":"黃舉人特此下令","下令-內容":"「凡能踏遍街市、通過五行試煉，並以精準算式破解密碼取回印信與秘笈者，即可獨占鰲頭，擔任本場賀壽大戲之壓軸主演，並獲黃府重賞！」","故事-第3段":"各路戲班聞訊蜂擁而至，一場結合智力、體力與傳統文化的五行尋寶大戰，正式拉開序幕！","故事-按鈕":"接下黃府令，開始闖關","金關-名稱":"環環相扣","金關-遊戲":"滾鐵圈＋投壺","金關-地點":"月河廣場","木關-名稱":"三連及第","木關-遊戲":"九宮格","木關-地點":"逗陣廣場","水關-名稱":"當頭棒喝","水關-遊戲":"猜拳棍棒","水關-地點":"黃舉人宅前","火關-名稱":"學富五車","火關-遊戲":"拍照解題","火關-地點":"小九份","土關-名稱":"水落石出","土關-遊戲":"海龜湯","土關-地點":"魯班街","火關-說明":"到小九份拍一張照片上傳，網頁就會出現國文題目和算式。照片不檢查，有上傳就可以。","土關-掃描前說明":"到魯班街找土關關主拿土關密碼，輸入後遊戲就會開始。","海龜湯規則-標題":"水落石出・海龜湯","海龜湯規則-1":"推理出這樁怪事背後的真相（湯底）","海龜湯規則-2":"在框框打字按「送出」：問是非題，我只回答「是」、「不是」、「是也不是」或「無關」，線索藏在魯班街","海龜湯規則-3":"限時 5 分鐘，每個人都可以用自己的手機看題目，但作答請用一支手機就好","海龜湯規則-4":"想通了就直接把整個故事打出來送出，說對了就還原湯底、取得土行密碼數字（不限次數）","我的題目-還沒有題目":"還沒有題目。金木水贏了、火關上傳照片後，那一關的題目就會出現在這裡；土關解出湯底直接給數字。","寶箱-步驟1標題":"五關都完成","寶箱-步驟1說明":"金木水關主登記勝負、火關上傳照片、土關結束，寶箱才會在這裡現身","寶箱-步驟2標題":"算出密碼數字","寶箱-步驟2說明":"每過一關，「我的題目」會出現那一關的題目（土關過關直接給數字），算出來的數字就是密碼其中一位","寶箱-步驟3標題":"{時間} 統一開始解箱","寶箱-步驟3說明":"網頁不會告訴你哪個數字放第幾位；輸入五個不重複的數字，系統會回覆幾 A 幾 B，直到猜中或次數用完","活動前-標題":"活動當天開放","活動前-日期":"1 月 15 日（五）","活動前-說明":"先看看地圖和闖關行程，題目與寶箱當天才會出現"};
 const T = k => { const v = (S && S.copy || {})[k]; return (v!=null && String(v).trim()!=='') ? String(v) : (COPY_DEF[k] ?? ''); };
 const TH = k => nl2br(esc(T(k)));   // 放進畫面用（換行照試算表）
 const STATIONS = {
@@ -959,7 +959,7 @@ var ENGINE = (function(){
   // 測試戲班：登入密碼＝測試帳號登入密碼＋1～6（TEST1～TEST6），題目、寶箱密碼照第 1～6 戲班；
   // 金木水勝負由關主在「測試場」登記，不列入排名
   var TT = {91:1, 92:2, 93:3, 94:4, 95:5, 96:6};
-  var SOUP_LIMIT = 300;   // 海龜湯：掃 QR Code 起限時 5 分鐘、不給提示
+  var SOUP_LIMIT = 300;   // 海龜湯：輸入土關密碼、看完規則按確定起限時 5 分鐘、不給提示
   function isTT(c){ return TT[c]!==undefined; }
   function isTestC(c){ return c===TEST || isTT(c); }
   function validCode(s){ return /^\d{5}$/.test(s) && new Set(String(s).split('')).size===5; }
@@ -980,7 +980,12 @@ var ENGINE = (function(){
     for(var i=0;i<ELEMS.length;i++){ if(String(sp[ELEMS[i]]||'')!=='' && String(sp[ELEMS[i]])===pin) return ELEMS[i]; }
     return '';
   }
-  function noPw(t){ var o={}; for(var k in t){ o[k]={login:t[k].login, ver:t[k].ver}; } return o; }
+  // 土關密碼（4 位數字）：正式戲班看「戲班設定」土關密碼欄；測試戲班 1～6 固定 0001～0006
+  function soupPwOf(S,c){
+    if(isTT(c)) return '000' + TT[c];
+    return String(team(S,c).soup||'').replace(/\s/g,'').toUpperCase();
+  }
+  function noPw(t, soup){ var o={}; for(var k in t){ o[k]={login:t[k].login, ver:t[k].ver}; if(soup) o[k].soup = t[k].soup; } return o; }   // 土關關主多拿土關密碼（列印密碼卡）
   // 用戲班登入密碼找出是第幾戲班（不分大小寫、忽略空白）
   function teamOfCode(S, code){
     var k = String(code||'').replace(/\s/g,'').toUpperCase(); if(!k) return 0;
@@ -1080,7 +1085,7 @@ var ENGINE = (function(){
     return {el:e, subj:SUBJ_OF[e], ver:v, q:questionView(S,e,v), ans:ansView(S,c,e,v)};
   }
   // 公開給所有裝置看的資料：不含密碼、發題設定、後台密碼
-  // 各題引言（印在 QR Code 紙上用，不是祕密）
+  // 各題引言（印在土關密碼卡上用，不是祕密）
   function soupIntros(S){ var o = {}, q = S.soupQ || {}; for(var v in q) o[v] = q[v].intro || ''; return o; }
   // full：工作人員／關主才拿全部戲班的資料；戲班只拿自己的（每支手機每幾秒要下載一次，越小越順）
   // cv：手機上已有的文案版本，一樣就不重送文案
@@ -1114,6 +1119,8 @@ var ENGINE = (function(){
       if(!validCode(String(x.pw))) return '第 '+c+' 戲班密碼需為 5 位不重複數字';
       if(!(x.ver && x.ver.length===5)) return '第 '+c+' 戲班發題設定不完整';
       if(!String(x.login||'').trim()) return '第 '+c+' 戲班沒有登入密碼';
+      if(String(x.soup||'') && !/^\d{4}$/.test(String(x.soup))) return '第 '+c+' 戲班土關密碼需為 4 位數字';
+      for(var e=1; e<c; e++) if(String(x.soup||'') && String(t[e].soup||'')===String(x.soup)) return '第 '+e+' 和第 '+c+' 戲班的土關密碼重複';
       for(var d=1; d<c; d++) if(String(t[d].login).toUpperCase()===String(x.login).toUpperCase()) return '第 '+d+' 和第 '+c+' 戲班的登入密碼重複';
     }
     return '';
@@ -1144,7 +1151,7 @@ var ENGINE = (function(){
       case 'state': return {ok:true};
       case 'login':
         if(staff) return {ok:true, role:'admin', teams:S.settings.teams, testLogin:testLogin};
-        if(station) return {ok:true, role:'station', el:station, teams:noPw(S.settings.teams||{}), testLogin:testLogin};
+        if(station) return {ok:true, role:'station', el:station, teams:noPw(S.settings.teams||{}, station==='土'), testLogin:testLogin};
         return {ok:false, msg:'密碼錯誤'};
       case 'teamLogin': { var tc = teamOfCode(S, p.code); return tc ? {ok:true, c:tc} : {ok:false, msg:'登入密碼不正確'}; }
       case 'register': {
@@ -1169,17 +1176,22 @@ var ENGINE = (function(){
         S.results['火'][c] = {win:true, ts:now, photo:String(p.photoUrl||'')};
         return {ok:true, dirty:true};
       }
+      case 'soupCheck':
       case 'soupStart': {
-        // 掃土關 QR Code：第一次掃開始計時（伺服器時間），之後再掃不會重新計時
+        // 輸入土關關主給的密碼：soupCheck 只核對；soupStart 第一次開始計時（伺服器時間），之後再按不會重新計時
         if(!okTeam(c)) return {ok:false, msg:'請先用戲班密碼登入'};
         if(S.soup[c]) return {ok:true};
+        var want = soupPwOf(S,c), got = String(p.pw||'').replace(/\s/g,'').toUpperCase();
+        if(!want) return {ok:false, msg:'這一班的土關密碼還沒設定，請找工作人員'};
+        if(got!==want) return {ok:false, msg:'土關密碼不對，請再確認一次'};
+        if(action==='soupCheck') return {ok:true};
         S.soup[c] = {start:now, end:null, solved:false, asks:[], solves:[]};
         return {ok:true, dirty:true};
       }
       case 'soupAsk': {
         if(!okTeam(c)) return {ok:false, msg:'請先用戲班密碼登入'};
         var s = S.soup[c];
-        if(!s) return {ok:false, msg:'請先掃土關關主給的 QR Code'};
+        if(!s) return {ok:false, msg:'請先輸入土關關主給的密碼'};
         if(s.solved) return {ok:false, msg:'已經解出湯底了'};
         if(s.end) return {ok:false, msg:'時間到，海龜湯已經結束'};
         var q = String(p.q||'').trim().slice(0,300);
@@ -1205,7 +1217,7 @@ var ENGINE = (function(){
       case 'soupSolve': {
         if(!okTeam(c)) return {ok:false, msg:'請先用戲班密碼登入'};
         var s2 = S.soup[c];
-        if(!s2) return {ok:false, msg:'請先掃土關關主給的 QR Code'};
+        if(!s2) return {ok:false, msg:'請先輸入土關關主給的密碼'};
         if(s2.solved) return {ok:true, correct:true};
         if(s2.end) return {ok:false, msg:'時間到，海龜湯已經結束'};
         var gs = String(p.g||'').trim().slice(0,300);
@@ -1341,7 +1353,7 @@ let PIN  = (()=>{ try{ return localStorage.getItem(PINKEY) || sessionStorage.get
 let CODE = (()=>{ try{ return localStorage.getItem(CODEKEY) || ''; }catch(e){ return ''; } })();
 // 本機示範模式用的假資料（正式密碼只放在試算表）
 const DEMO_TEAMS = () => Object.fromEntries(Array.from({length:20},(_,i)=>[i+1,
-  {login:'D'+(i+1), pw:['13579','24680','15926','37048','59160'][i%5], ver:i<10?[1,2,1,2,SOUP_OF[i]]:[3,4,3,4,SOUP_OF[i]]}]));
+  {login:'D'+(i+1), soup:String(1001+i), pw:['13579','24680','15926','37048','59160'][i%5], ver:i<10?[1,2,1,2,SOUP_OF[i]]:[3,4,3,4,SOUP_OF[i]]}]));
 const SOUP_OF = [1,3,4,6,2,7,9,5,10,8, 3,4,6,7,5,9,10,8,1,2];   // 各班土關題號（同一梯不重複）
 function loadLocal(){
   const d = DEFAULTS(); d.settings.teams = DEMO_TEAMS(); d.settings.test = {login:'TEST'}; d.settings.pins.station = {金:'1111',木:'2222',水:'3333',火:'4444',土:'5555'};
@@ -1552,7 +1564,7 @@ function render(){
   const mb=document.getElementById('mybtn'); if(mb) mb.disabled = MY!==null;   // 登入後只顯示身分，不能點；要換帳號按「登出」
   if(mb) mb.textContent = isTest(MY) ? testName(MY) : typeof MY==='number' ? `第 ${MY} 戲班` : (MY==='staff' ? (ss.myStation ? `${ss.myStation}關關主` : '工作人員') : '選擇戲班');
   // 非工作人員不顯示「關主後台」分頁
-  const tabs = MY==='staff' && ss.myStation ? [['staff','關卡登記']] : TABS.filter(([k])=> (k!=='staff' || MY==='staff') && (k!=='quiz' || typeof MY==='number') && (k!=='soup' || (typeof MY==='number' && (!!S.mySoup?.started || SOUP_SCAN))) && (k!=='hunt' || (typeof MY==='number' && WX()==='rain')) && (k==='map' || !preview()));
+  const tabs = MY==='staff' && ss.myStation ? [['staff','關卡登記']] : TABS.filter(([k])=> (k!=='staff' || MY==='staff') && (k!=='quiz' || typeof MY==='number') && (k!=='soup' || (typeof MY==='number' && !!S.mySoup?.started)) && (k!=='hunt' || (typeof MY==='number' && WX()==='rain')) && (k==='map' || !preview()));
   if(!tabs.some(([k])=>k===tab)) tab=tabs[0][0];
   const newQ = tab==='quiz' ? 0 : unreadCount(); if(tab==='quiz' && typeof MY==='number') markSeen();
   document.getElementById('tabs').innerHTML = tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="setTab('${k}')">${tabIcon(k)}<span>${k==='map'&&typeof MY==='number'?'闖關行程':k==='soup'&&!S.mySoup?.started?'土關':n}</span>${k==='quiz'&&newQ?`<i class="nbadge">${newQ}</i>`:''}</button>`).join('');
@@ -1997,7 +2009,7 @@ function showPicker(){
 function itinerary(c){
   const W=WX(), sh=shopOf(c), h=halfOf(c);
   const it=[{t:540,end:550,icon:'gate',title:'到傳藝入園（不集合說明）',place:'園區入口'}];
-  routeOf(c).forEach((r,i)=>it.push({t:r.t,end:r.t+SLOT_MIN,el:r.el,n:i+1,opp:r.opp,title:titleOf(r.el,W)+(r.opp?`（對第 ${r.opp} 戲班）`:r.el==='火'?'（拍照解題）':'（找關主掃 QR Code）'),place:placeOf(r.el,W)}));
+  routeOf(c).forEach((r,i)=>it.push({t:r.t,end:r.t+SLOT_MIN,el:r.el,n:i+1,opp:r.opp,title:titleOf(r.el,W)+(r.opp?`（對第 ${r.opp} 戲班）`:r.el==='火'?'（拍照解題）':'（找關主拿土關密碼）'),place:placeOf(r.el,W)}));
   it.push({t:BOX_T[h],end:BOX_T[h]+10,self:true,icon:'box',title:'五行鎖靈箱・線上解箱',place:'「線上寶箱」分頁',box:true});
   // 逛街＋楊麗花展：第一梯解寶箱後到 10:50 集合；第二梯入園後、開始闖關前
   if(h===1) it.push({t:BOX_T[h]+1,end:GATHER,self:true,icon:'medal',title:'自由逛街（楊麗花展個人賽自由參加）',place:''});
@@ -2054,7 +2066,7 @@ function mineTL(){
   }).join('');
   return `<div class="card"><div class="card-hd"><h2 class="ttl">今日行程</h2><span class="muted">${isTest(MY)?`照第 ${c} 戲班`:`第 ${c} 戲班`}</span></div>
     <div class="tl">${rows}</div>
-    <div class="tl-note">每段 9 分鐘（遊戲最多 7 分鐘＋換關 2 分鐘），全部同時換關｜火關到小九份拍照上傳；土關到魯班街找關主拿 QR Code 掃描開始；提早結束就先到下一關旁邊等</div></div>`;
+    <div class="tl-note">每段 9 分鐘（遊戲最多 7 分鐘＋換關 2 分鐘），全部同時換關｜火關到小九份拍照上傳；土關到魯班街找關主拿土關密碼輸入開始；提早結束就先到下一關旁邊等</div></div>`;
 }
 
 function testReset(){ api('testReset').then(r=>{ if(r.ok){ toast('測試寶箱已重設'); render(); } }); }
@@ -2409,11 +2421,12 @@ function vAdmin(){
     <div class="muted">登入密碼：戲班登入網頁用；寶箱密碼：5 位不重複數字；國英數自社：該班拿第幾題（上半場 1～10 戲班用題目 1、2，下半場 11～20 戲班用題目 3、4）；社＝海龜湯用哪一題。也可以直接在試算表「戲班設定」分頁修改。</div>
     ${inProg?'<div class="warn">⚠ 目前有戲班正在解箱，修改密碼會影響他們的結果。</div>':''}
     <div class="scroll" style="margin-top:8px"><table class="rank">
-      <tr><th>戲班</th><th>登入密碼</th><th>寶箱密碼</th>${SUBJ.map(x=>`<th>${x}</th>`).join('')}</tr>
+      <tr><th>戲班</th><th>登入密碼</th><th>寶箱密碼</th>${SUBJ.map(x=>`<th>${x}</th>`).join('')}<th>土關密碼</th></tr>
       ${Array.from({length:20},(_,i)=>i+1).map(c=>{const t=st.teams[c]||{}, v=t.ver||[];return `<tr><td>第 ${c} 戲班</td>
         <td><input type="text" id="tl${c}" value="${esc(t.login||'')}" maxlength="8" style="width:90px;letter-spacing:2px;text-transform:uppercase"></td>
         <td><input type="text" id="tp${c}" value="${esc(t.pw||'')}" maxlength="5" inputmode="numeric" style="width:96px;letter-spacing:3px"></td>
-        ${SUBJ.map((x,k)=>`<td><select id="tv${c}_${k}">${[1,2,3,4].map(n=>`<option value="${n}" ${(v[k]||1)===n?'selected':''}>題目 ${n}</option>`).join('')}</select></td>`).join('')}</tr>`}).join('')}
+        ${SUBJ.map((x,k)=>`<td><select id="tv${c}_${k}">${[1,2,3,4].map(n=>`<option value="${n}" ${(v[k]||1)===n?'selected':''}>題目 ${n}</option>`).join('')}</select></td>`).join('')}
+        <td><input type="text" id="ts${c}" value="${esc(t.soup||'')}" maxlength="4" inputmode="numeric" style="width:76px;letter-spacing:3px"></td></tr>`}).join('')}
     </table></div>
     <div class="row" style="margin-top:10px"><button class="btn" onclick="savePw()">儲存</button></div></div>
 
@@ -2428,8 +2441,8 @@ function vAdmin(){
     <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="huntAdd()">＋ 新增題目</button><button class="btn" onclick="huntSave()">儲存題目</button></div></div>
 
   <div class="card"><h3>${ic('soup')}土關海龜湯</h3>
-    <div class="muted">海龜湯題目都在試算表「土關-海龜湯」分頁填（由上往下題目 1～10，照「戲班設定」的「社」欄發題；判定關鍵字要全部出現才算對，不管順序），是非題的回答在「土關-問答」分頁（沒對到回「無關」）。每班一張專屬 QR Code，引言一起印在紙上；掃了先看規則，按確定開始計時 5 分鐘；同一班每個人都可以掃，不會重新計時。</div>
-    <div class="row" style="margin-top:10px"><button class="btn" onclick="printQR()">🖨 列印 20 班 QR Code</button><button class="btn ghost" onclick="ss.sub='reg';ss.station='土';render()">看各班海龜湯紀錄</button></div></div>
+    <div class="muted">海龜湯題目都在試算表「土關-海龜湯」分頁填（由上往下題目 1～10，照「戲班設定」的「社」欄發題；判定關鍵字要全部出現才算對，不管順序），是非題的回答在「土關-問答」分頁（沒對到回「無關」）。每班一組 4 位數土關密碼（「戲班設定」土關密碼欄，或上面表格），密碼卡連引言一起印；輸入密碼先看規則，按「確定」才開始計時 5 分鐘；同一班每個人都可以輸入，不會重新計時。測試戲班 1～6 的土關密碼是 0001～0006。</div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="printQR()">🖨 列印 20 班土關密碼卡</button><button class="btn ghost" onclick="ss.sub='reg';ss.station='土';render()">看各班海龜湯紀錄</button></div></div>
 
   <div class="card"><h3>${ic('dice')}勝場 → 可猜次數</h3>
     <div class="set-grid">${[0,1,2,3,4,5].map(w=>`<div><label>${w} 勝</label><input type="number" min="0" max="30" id="gt${w}" value="${+st.guessTable[w]||0}"></div>`).join('')}</div>
@@ -2460,7 +2473,7 @@ function adminClassPanel(){
     <button class="btn sm" style="background:#555" onclick="resetBox(${c})">重置寶箱紀錄</button>`:''}
     ${S.hunt[c]?`<button class="btn sm ghost" onclick="if(confirm('重置第 ${c} 戲班的尋寶單作答？'))adminOp('resetHunt',{target:${c}})">重置尋寶單</button>`:''}
     ${res('火',c)?`<button class="btn sm ghost" onclick="if(confirm('取消第 ${c} 戲班的火關過關（要重新上傳照片）？'))adminOp('resetFire',{target:${c}},'已重設火關')">重設火關</button>`:''}
-    ${S.soup[c]||res('土',c)?`<button class="btn sm ghost" onclick="if(confirm('重設第 ${c} 戲班的海龜湯（紀錄清空，重新掃 QR Code 會重新計時）？'))adminOp('resetSoup',{target:${c}},'已重設海龜湯')">重設海龜湯</button>`:''}
+    ${S.soup[c]||res('土',c)?`<button class="btn sm ghost" onclick="if(confirm('重設第 ${c} 戲班的海龜湯（紀錄清空，重新輸入土關密碼會重新計時）？'))adminOp('resetSoup',{target:${c}},'已重設海龜湯')">重設海龜湯</button>`:''}
     <button class="btn sm ghost" onclick="if(confirm('清除第 ${c} 戲班在「我的題目」輸入過的答案？'))adminOp('resetAnswers',{target:${c}},'已清除作答紀錄')">清除題目作答</button></div>
     <div class="muted" style="margin-top:6px">金木水勝敗請到「關卡登記」頁修改或清除；火關、土關用上面的重設按鈕。</div>
     <div class="sub-sec" style="margin-top:16px">全部戲班統一增減</div>
@@ -2485,7 +2498,9 @@ function savePw(){
     const pw=document.getElementById('tp'+c).value.trim();
     if(!login) return toast(`第 ${c} 戲班沒有登入密碼`);
     if(!validCode(pw)) return toast(`第 ${c} 戲班寶箱密碼需為 5 位不重複數字`);
-    teams[c]={login, pw, ver:SUBJ.map((x,k)=>+document.getElementById(`tv${c}_${k}`).value)};
+    const soup=document.getElementById('ts'+c).value.replace(/\s/g,'');
+    if(soup && !/^\d{4}$/.test(soup)) return toast(`第 ${c} 戲班土關密碼需為 4 位數字`);
+    teams[c]={login, pw, ver:SUBJ.map((x,k)=>+document.getElementById(`tv${c}_${k}`).value), soup};
   }
   adminOp('teams', {teams}, '各戲班密碼與發題設定已更新');
 }
@@ -2566,53 +2581,20 @@ function fireCard(){
 }
 
 /* ===== 土關：海龜湯 ===== */
-// 掃描前不提「海龜湯」：只請戲班到魯班街找關主拿 QR Code
+// 開始前不提「海龜湯」：只請戲班到魯班街找關主拿土關密碼（4 位數字）
 const soupScanBox = () => `<div class="scan-box"><p>${TH('土關-掃描前說明')}</p>
-  <button class="btn" onclick="scanQR()">📷 掃 QR Code</button><div class="muted" style="font-size:13px;margin-top:6px">也可以直接用手機相機掃</div></div>`;
-let SCAN = null;
-function loadJsQR(){
-  if(window.jsQR) return Promise.resolve();
-  return new Promise((ok, no)=>{ const sc=document.createElement('script'); sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); });
-}
-function scanStop(){
-  if(!SCAN) return;
-  SCAN.on=false; try{ SCAN.stream && SCAN.stream.getTracks().forEach(t=>t.stop()); }catch(e){}
-  document.getElementById('scanOv')?.remove(); SCAN=null;
-}
-async function scanQR(){
-  scanStop();
-  const o=document.createElement('div'); o.className='overlay'; o.id='scanOv';
-  o.innerHTML = `<div class="scan-wrap"><div class="scan-v"><video id="scanV" playsinline muted></video><div class="scan-frame"></div></div>
-    <p id="scanMsg">把 QR Code 對準框框</p><button class="btn ghost" onclick="scanStop()">取消</button></div>`;
-  document.body.appendChild(o);
-  SCAN = {on:true};
-  const msg = t => { const m=document.getElementById('scanMsg'); if(m) m.textContent=t; };
-  try{
-    await loadJsQR();
-    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false});
-    if(!SCAN){ stream.getTracks().forEach(t=>t.stop()); return; }
-    SCAN.stream = stream;
-    const v=document.getElementById('scanV'); v.srcObject=stream; await v.play();
-    const cv=document.createElement('canvas'), cx=cv.getContext('2d', {willReadFrequently:true});
-    const tick = () => {
-      if(!SCAN || !SCAN.on) return;
-      if(v.readyState >= 2 && v.videoWidth){
-        const w=Math.min(640, v.videoWidth), h=Math.round(v.videoHeight*w/v.videoWidth);
-        cv.width=w; cv.height=h; cx.drawImage(v, 0, 0, w, h);
-        const r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, {inversionAttempts:'dontInvert'});
-        if(r && r.data){
-          let code=''; try{ code = new URL(r.data, location.href).searchParams.get('soup') || ''; }catch(e){}
-          if(!code){ msg('這不是土關的 QR Code，請找土關關主'); }
-          // QR Code 只是「開始」的動作：已登入就用自己戲班開始（題目登入時就決定好了）
-          else { scanStop(); soupEnter(typeof MY==='number' && CODE ? CODE : code); return; }
-        }
-      }
-      requestAnimationFrame(tick);
-    };
-    tick();
-  }catch(e){
-    msg('開不了相機，請允許使用相機，或改用手機相機直接掃 QR Code');
-  }
+  <div class="soup-input" style="justify-content:center"><input type="text" class="soup-pw" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="土關密碼" style="max-width:150px;text-align:center;letter-spacing:6px;font-size:20px" onkeydown="if(event.key==='Enter')soupPwGo(this)">
+  <button class="btn" onclick="soupPwGo(this.previousElementSibling)">開始</button></div></div>`;
+let SOUP_PW = '';
+async function soupPwGo(i){
+  const v = String(i?.value||'').replace(/\s/g,'');
+  if(!/^\d{4}$/.test(v)){ toast('請輸入土關關主給的 4 位數密碼'); i?.focus(); return; }
+  if(!taskOpen('土')){ toast(`✕ 還沒到土關時間（${slotTxt('土')} 開始）`); return; }
+  const b = i.nextElementSibling; if(b){ b.disabled=true; b.textContent='確認中…'; }
+  const r = await api('soupCheck', {pw:v}, {quiet:true});
+  if(b){ b.disabled=false; b.textContent='開始'; }
+  if(!r.ok){ toast('✕ '+(r.msg||'無法開始，請找土關關主')); i.select?.(); return; }
+  i.blur?.(); SOUP_PW = v; showSoupRules();
 }
 const soupLeftOf = s => { if(!s || !s.start) return null; if(s.end || s.solved) return 0; return Math.max(0, Math.ceil((s.start + SOUP_LIMIT*1000 - (Date.now()+SKEW))/1000)); };
 function soupCard(){
@@ -2644,7 +2626,6 @@ function taskCards(quiz){
 const SOUP_RULES = [];   // 由 applyCopy() 從文案填入
 const SOUP_SEEN = 'huangfu-soupseen';   // 這台手機看過規則卷軸的戲班
 const soupSeen = () => { try{ return localStorage.getItem(SOUP_SEEN)===String(MY); }catch(e){ return false; } };
-let SOUP_SCAN = false;                   // 這次是掃 QR Code 進來的
 function showSoupRules(){
   document.getElementById('soupRules')?.remove();
   const o=document.createElement('div'); o.className='overlay'; o.id='soupRules';
@@ -2658,7 +2639,7 @@ function showSoupRules(){
 async function soupGo(){
   if(!taskOpen('土')){ document.getElementById('soupRules')?.remove(); toast(`✕ 還沒到土關時間（${slotTxt('土')} 開始）`); return; }
   const b=document.getElementById('soupGo'); if(b){ b.disabled=true; b.textContent='開始中…'; }
-  const s = await api('soupStart', {}, {quiet:true});
+  const s = await api('soupStart', {pw:SOUP_PW}, {quiet:true});
   if(!s.ok){ toast('✕ '+(s.msg||'無法開始，請找土關關主')); if(b){ b.disabled=false; b.textContent='確定'; } return; }
   try{ localStorage.setItem(SOUP_SEEN, String(MY)); }catch(e){}
   document.getElementById('soupRules')?.remove();
@@ -2669,8 +2650,7 @@ function vSoup(){
   const s = S.mySoup || {}, left = soupLeftOf(s), done = !!(s.solved || s.end || left===0);
   if(!s.started) return `<div class="card e土"><div class="q-hd"><div class="el-seal">土</div><div><h2>水落石出</h2>
       <div class="muted">${ic('pin')} 魯班街　｜　${nm(MY)}</div></div></div>
-    ${SOUP_SCAN ? `<p>看完規則按「確定」就開始計時 5 分鐘。</p><div style="text-align:center"><button class="btn" onclick="showSoupRules()">看規則</button></div>`
-      : soupScanBox()}</div>`;
+    ${soupScanBox()}</div>`;
   const status = s.solved ? `<div class="soup-st win">✅ 答對了！社會科數字 <b>${esc(s.digit)}</b>（位置要自己推）</div>`
     : done ? `<div class="soup-st lose">⏰ 時間到，這一關沒有拿到數字</div>`
     : `<div class="soup-st"><small>剩下時間</small> <b data-soupcd>${fmtCd(left)}</b></div>`;
@@ -2724,21 +2704,6 @@ function updateSoupCd(){
   // 時間到就向伺服器拿最新狀態、整頁重畫
   if(left===0 && Date.now()-SOUP_PULL > 3000){ SOUP_PULL = Date.now(); refresh(true).then(()=>{ if(left===0 && tab==='soup'){ document.activeElement?.blur?.(); render(); } }); }
 }
-// 掃 QR Code：網址 ?soup=戲班登入密碼 → 以那一班登入，開始計時，打開海龜湯
-async function soupEnter(code){
-  code = String(code||'').replace(/\s/g,'').toUpperCase();
-  try{ history.replaceState(history.state, '', location.pathname); }catch(e){}
-  if(!(typeof MY==='number' && CODE===code)){
-    const r = await api('teamLogin', {code}, {quiet:true});
-    if(!r.ok){ toast('✕ 這張 QR Code 無效，請找土關關主'); if(MY===null) showPicker(); return; }
-    setPin(''); setRole(null); setCode(code); MINE_READY=false; S.mine=[]; setMy(r.c, true);
-  }
-  await refresh(true);
-  if(!taskOpen('土')){ tab='map'; render(); toast(`✕ 還沒到土關時間（${slotTxt('土')} 開始），時間到再掃`); return; }
-  SOUP_SCAN = true; tab='soup'; render();
-  if(!soupSeen() || !(S.mySoup||{}).started) showSoupRules();
-}
-
 /* ===== 火關、土關的關主畫面（系統自動判定，只看狀態） ===== */
 const soloDone = e => Array.from({length:20},(_,i)=>i+1).filter(c=>res(e,c));
 function soupState(c){
@@ -2767,7 +2732,7 @@ function vSoloStatus(e, admin){
     <div style="flex:1;min-width:200px"><h2>${s.game}．${s.title}</h2>
       <div class="st-meta"><span>${ic('pin')} ${s.place}</span><span>已完成 ${done} / 20 班</span></div>
       <div class="muted" style="margin-top:4px">${e==='火'?'上傳照片就自動過關，關主不用登記':'系統自動判定，關主不用登記'}</div></div>
-    ${e==='土'?`<button class="btn sm" onclick="printQR()">🖨 列印 QR Code</button>`:''}
+    ${e==='土'?`<button class="btn sm" onclick="printQR()">🖨 列印土關密碼卡</button>`:''}
     ${admin?`<button class="btn ghost sm" onclick="ss.station=null;render()">← 換關卡</button>`:''}</div>`;
   const row = x => e==='火' ? fireRow(x) : soupRow(x);
   const body = [1,2].map(h=>`<div class="sub-sec">${h===1?'第一梯（第 1–10 戲班）':'第二梯（第 11–20 戲班）'}</div>
@@ -2775,26 +2740,23 @@ function vSoloStatus(e, admin){
   const tests = [TEST_ID,91,92,93,94,95,96].filter(c=> e==='火' ? res('火',c) : S.soup[c]);
   return `<div class="e${e}">${head}${body}${tests.length?`<div class="sub-sec">測試戲班</div>${tests.map(c=>row({c, t:null})).join('')}`:''}</div>`;
 }
-// 列印 20 班專屬 QR Code（網址 ?soup=登入密碼）
+// 列印 20 班土關密碼卡（班名、題號、引言、4 位數密碼），剪下來交給土關關主
 function printQR(){
-  const teams=S.settings.teams||{}, base=location.href.split(/[?#]/)[0];
+  const teams=S.settings.teams||{};
   const intro = c => (S.soupIntro||{})[(teams[c]?.ver||[])[4]] || '';
-  const list = Array.from({length:20},(_,i)=>i+1).map(c=>({name:`第 ${c} 戲班`, code:teams[c]?.login||'', intro:intro(c), ver:(teams[c]?.ver||[])[4]})).filter(x=>x.code);
-  if(!list.length){ toast('讀不到戲班登入密碼，請重新登入後台'); return; }
-  const tl = ss.testLogin || '';
-  const tests = tl ? [...[1,2,3,4,5,6].map(n=>({name:`測試戲班 ${n}`, code:tl+n, intro:intro(n)}))] : [];
+  const list = Array.from({length:20},(_,i)=>i+1).map(c=>({name:`第 ${c} 戲班`, code:teams[c]?.soup||'', intro:intro(c), ver:(teams[c]?.ver||[])[4]}));
+  if(!list.some(x=>x.code)){ toast('讀不到土關密碼：請先在上面的表格填好，或重新登入後台'); return; }
+  const tests = [1,2,3,4,5,6].map(n=>({name:`測試戲班 ${n}`, code:'000'+n, intro:intro(n)}));
   const w = window.open('', '_blank'); if(!w){ toast('請允許跳出視窗後再按一次'); return; }
-  const card = x => `<div class="q"><div class="qr" data-url="${esc(base+'?soup='+encodeURIComponent(x.code))}"></div><div class="tx"><h2>${esc(x.name)}</h2><p class="sub">土關．水落石出（海龜湯）${x.ver?`・題目${x.ver}`:''}</p>${x.intro?`<p class="intro">${esc(x.intro).replace(/\n/g,'<br>')}</p>`:''}<p class="sub">用手機相機掃描，看完規則按「確定」開始計時 5 分鐘</p></div></div>`;
-  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>土關 QR Code</title>
+  const card = x => `<div class="q"><div class="pw"><small>土關密碼</small><b>${x.code?esc(x.code):'未設定'}</b></div><div class="tx"><h2>${esc(x.name)}</h2><p class="sub">土關．水落石出（海龜湯）${x.ver?`・題目${x.ver}`:''}</p>${x.intro?`<p class="intro">${esc(x.intro).replace(/\n/g,'<br>')}</p>`:''}</div></div>`;
+  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>土關密碼卡</title>
 <style>body{font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;margin:0;color:#222}h1{font-size:18px;padding:8mm 8mm 0;margin:0}
 .grid{display:grid;grid-template-columns:1fr;gap:5mm;padding:6mm 8mm}.q{border:1px dashed #999;border-radius:6px;padding:5mm;display:flex;gap:6mm;align-items:center;break-inside:avoid}.tx{flex:1}.intro{font-size:15px;line-height:1.7;color:#222;margin:2mm 0}
-.qr{display:flex;justify-content:center}.qr img,.qr canvas{width:44mm!important;height:44mm!important}h2{margin:0 0 1mm;font-size:22px}p{margin:0;font-size:12px;color:#444}
+.pw{width:44mm;text-align:center;border:2px solid #8a5f2e;border-radius:6px;padding:4mm 0}.pw small{display:block;font-size:14px;color:#8a5f2e}.pw b{display:block;font-size:40px;letter-spacing:6px;font-family:Consolas,monospace}h2{margin:0 0 1mm;font-size:22px}p{margin:0;font-size:12px;color:#444}
 .tests{break-before:page}@media print{.noprint{display:none}}</style></head><body>
 <div class="noprint" style="padding:8mm 8mm 0"><button onclick="print()" style="font-size:18px;padding:8px 20px">列印</button>　每班一張，剪下來交給土關關主</div>
-<h1>土關 QR Code（第 1～20 戲班）</h1><div class="grid">${list.map(card).join('')}</div>
-${tests.length?`<div class="tests"><h1>測試用（不列入排名）</h1><div class="grid">${tests.map(card).join('')}</div></div>`:''}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
-<script>document.querySelectorAll('.qr').forEach(function(d){ new QRCode(d,{text:d.dataset.url,width:256,height:256,correctLevel:QRCode.CorrectLevel.M}); });<\/script>
+<h1>土關密碼卡（第 1～20 戲班）</h1><div class="grid">${list.map(card).join('')}</div>
+<div class="tests"><h1>測試用（不列入排名）</h1><div class="grid">${tests.map(card).join('')}</div></div>
 </body></html>`);
   w.document.close();
 }
@@ -2830,9 +2792,9 @@ render();
 try{ history.replaceState({tab:'_base'}, ''); }catch(e){}
 // 瀏覽器只認使用者點過之後加的紀錄，所以第一次點畫面時再墊一筆
 document.addEventListener('pointerdown', navGuard, {once:true, capture:true});
-const SOUP_CODE = (()=>{ try{ return new URLSearchParams(location.search).get('soup') || ''; }catch(e){ return ''; } })();
-if(MY===null && !SOUP_CODE) showPicker();
-if(SOUP_CODE) soupEnter(SOUP_CODE);
+// 舊的土關 QR Code 網址（?soup=…）：拿掉參數，照一般登入
+try{ if(new URLSearchParams(location.search).get('soup')!==null) history.replaceState(history.state, '', location.pathname); }catch(e){}
+if(MY===null) showPicker();
 // 工作人員驗證與抓最新資料同時送出
 else (async()=>{
   const chk = (MY==='staff' && PIN) ? api('login', {pin:PIN}, {silent:true}) : null;
