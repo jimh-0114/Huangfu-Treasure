@@ -602,6 +602,7 @@ main{max-width:1600px}
 [data-role=staff] .card::before,[data-role=staff] .card::after{display:none}
 .st-simple{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:20px;margin:0 0 10px}
 .st-simple span{font-size:16px;color:var(--muted)}
+.el-tabs{display:flex;width:100%;margin-bottom:14px}.el-tabs button{flex:1;justify-content:center;font-size:20px;font-weight:900;padding:10px 0}
 .st-tabs{display:flex;width:100%}.st-tabs button{flex:1;font-size:18px;padding:10px;justify-content:center;text-align:center}
 .st-plain .solo-row.cur{box-shadow:none;border:2px solid var(--ec,var(--brick))}
 .st-plain .solo-pick button{font-size:22px;padding:22px 10px;transition:none}
@@ -1535,21 +1536,12 @@ function render(){
 }
 
 /* ===== 關主登記 ===== */
+// 主控台的關卡登記：最上面五關分頁，點哪關就看哪關
 function vStation(){
-  if(!ss.station){
-    return `<div class="card"><h2 class="sec">關主登記處</h2>
-      <p class="muted" style="text-align:center;margin:-8px 0 12px">請點選你負責的關卡，進入後登記各場勝負</p>
-      <div class="row" style="justify-content:center;margin-bottom:16px"><button class="btn line sm" onclick="clearAllTests()">🧹 清除全部測試資料</button></div>
-      <div class="grid g5">${ELEMS.map(e=>{const duel=DUEL.includes(e), n=duel?MATCHES.filter(m=>m.el===e && res(e,m.a)).length:soloDone(e).length, tot=duel?10:20;return `
-        <button class="el-card e${e}" onclick="ss.station='${e}';render()">
-          <div class="el-seal">${e}</div><div class="el-game" style="color:var(--ec);margin-bottom:8px">${titleOf(e)}<br><small>${STATIONS[e].game}</small></div>
-          <div class="el-place">${ic('pin')} ${placeOf(e)}</div>
-          <div class="el-prog"><i style="width:${n/tot*100}%"></i></div><div class="el-cnt">${duel?`已登記 ${n} / 10 場`:`已完成 ${n} / 20 班`}</div>
-        </button>`}).join('')}</div></div>`;
-  }
-  const e = ss.station, s = STATIONS[e];
-  if(!DUEL.includes(e)) return vSoloStatus(e, true);
-  return `<div class="e${e} st-plain"><div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn ghost sm" onclick="ss.station=null;render()">← 換關卡</button></div>${duelBody(e)}</div>`;
+  const e = ss.station || '金', test = ss.stTab==='test';
+  const bar = `<div class="seg el-tabs">${ELEMS.map(x=>`<button class="${x===e?'on':''}" onclick="ss.station='${x}';render();window.scrollTo(0,0)">${x}</button>`).join('')}</div>`;
+  if(!DUEL.includes(e)) return bar + vSoloStatus(e, true);
+  return `${bar}<div class="e${e} st-plain">${duelBody(e)}</div>${test?`<div style="text-align:center;margin-top:16px"><button class="btn line sm" onclick="clearAllTests()">🧹 清除全部測試資料</button></div>`:''}`;
 }
 function grpCard(e,m){
   const ra=res(e,m.a), rb=res(e,m.b), open=ss.editGroup===m.id;
@@ -2437,8 +2429,7 @@ function vSoloStatus(e, admin){
   const head = `<div class="card st-head"><div class="el-seal">${e}</div>
     <div style="flex:1;min-width:200px"><h2>${s.game}．${s.title}</h2>
       <div class="st-meta"><span>${ic('pin')} ${s.place}</span><span>已完成 ${done} / 20 班</span></div>
-      <div class="muted" style="margin-top:4px">${e==='火'?'上傳照片就自動過關，關主不用登記':'系統自動判定，關主不用登記'}</div></div>
-    ${admin?`<button class="btn ghost sm" onclick="ss.station=null;render()">← 換關卡</button>`:''}</div>`;
+</div></div>`;
   const row = x => e==='火' ? fireRow(x) : soupRow(x);
   const body = [1,2].map(h=>`<div class="sub-sec">${h===1?'第一梯（第 1–10 戲班）':'第二梯（第 11–20 戲班）'}</div>
     ${SOLO.filter(x=>x.el===e && x.h===h).sort((a,b)=>a.t-b.t || a.c-b.c).map(row).join('')}`).join('');
