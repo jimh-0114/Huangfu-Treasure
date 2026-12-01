@@ -2147,7 +2147,6 @@ function vMap(){
   const mapCard = `<div class="card"><div class="card-hd"><h2 class="ttl">${myRoute?'闖關順序與地圖':'園區地圖．五行關卡'}</h2>
       <div class="row"><button class="btn ghost sm" onclick="openBigMap()">🔍 放大地圖</button></div></div>
     ${myRoute?`<div class="steps-wrap">${steps}${info}</div>`:''}<div class="map-wrap"><div class="map-scroll"><div class="map-box" id="mapBox" onclick="if(event.target===this&&ss.mapSel){ss.mapSel=null;render()}"><img src="${MAP_IMG}" alt="宜蘭傳藝園區導覽地圖">${pins}</div></div>${myRoute?'':info}</div>
-    <div class="muted map-hint">${myRoute?'照上方 ①→⑤ 的順序闖關；點上方順序，看這一關的時間和前後站':'點地圖上的金、木、水、火、土標記，看這一關的地點和各場時間'}</div>
   </div>`;
   if(!myRoute) return mineHero() + mapCard;
   return `${mineHero()}<div class="dash"><div class="dash-a">${mapCard}</div><div class="dash-b">${mineTL()}</div></div>`;
