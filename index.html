@@ -602,10 +602,9 @@ main{max-width:1600px}
 [data-role=staff] .card::before,[data-role=staff] .card::after{display:none}
 .st-simple{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:20px;margin:0 0 10px}
 .st-simple span{font-size:16px;color:var(--muted)}
-.st-label{font-weight:700;color:var(--ec,var(--brick));margin:4px 0 6px}
+.st-tabs{display:flex;width:100%}.st-tabs button{flex:1;font-size:18px;padding:10px;justify-content:center;text-align:center}
 .st-plain .solo-row.cur{box-shadow:none;border:2px solid var(--ec,var(--brick))}
 .st-plain .solo-pick button{font-size:22px;padding:22px 10px;transition:none}
-.st-all{margin-top:6px}.st-all summary{cursor:pointer;padding:12px;font-weight:700;color:var(--muted)}
 .soup-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.soup-btns .btn{width:100%;padding:12px 6px}.soup-btns.one{grid-template-columns:1fr}
 .soup-ans b{color:var(--ec,#8a5f2e);font-size:17px}.soup-ans p{margin:6px 0 0;line-height:1.8}
 .bub.me.ans{background:#5d3a12}.bub.me small{display:block;font-size:12px;opacity:.75}
@@ -1410,7 +1409,7 @@ async function refresh1(force){
   if(!r.ok){ FAILS++; return; }
   FAILS = 0;
   if(r.same) return;
-  const sig = JSON.stringify([S.results,S.box,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.soupMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
+  const sig = JSON.stringify([S.results,S.box,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.soupMode]);
   if(force || sig!==LASTSIG){
     if(canRerender()){ LASTSIG = sig; render(); }
     else if(tab==='soup' && soupPatch()) LASTSIG = sig;   // 正在海龜湯輸入框打字：只更新對話，不關鍵盤
@@ -1531,7 +1530,6 @@ function render(){
   ['.steps','.map-scroll'].forEach((q,i)=>{ const el=m.querySelector(q); if(el && keepX[i]) el.scrollLeft=keepX[i]; });
   const f = m.querySelector('[data-focus]'); if(f) f.focus();
   // 關主畫面：現在這一場換了就自動捲過去
-  if(tab==='staff' && ss.myStation){ const id=(curMatch(ss.myStation).m||{}).id; if(id && id!==ss.scrolled){ ss.scrolled=id; window.scrollTo(0,0); } }
   updateCountdown();
   if(tab==='soup'){ soupScrollEnd(); const nb=document.querySelector('.navbar'); document.documentElement.style.setProperty('--navh', (nb && getComputedStyle(nb).position==='sticky' ? nb.offsetHeight : 0)+'px'); }
 }
@@ -1588,29 +1586,20 @@ function editGroup(e,id){
   ss.draft = {winner: ra ? (ra.win?m.a:m.b) : null};
   render();
 }
-// 各關關主：只看現在這一場（測試場另外列在最下面）
-function curMatch(e){
-  if(!DUEL.includes(e)) return {m:null};
-  const d=nowD(), now=d.getHours()*60+d.getMinutes();
-  const l=MATCHES.filter(m=>m.el===e).sort((x,y)=>x.t-y.t);
-  const m=l.find(m=>m.t<=now && now<m.t+SLOT_MIN);
-  if(m) return {m};
-  const nx=l.find(m=>m.t>now);
-  return nx ? {m:nx, next:true} : {m:null};
-}
+// 各關關主：兩個分頁，「正式」照上、下半場列出全部場次（不看時間，往下滑就是下一場）；「測試」是 TEST1～TEST6 練習用
+ss.stTab = 'real';
 function vStationSolo(){
   const e=ss.myStation;
   if(!DUEL.includes(e)) return vSoloStatus(e, false);
-  const s=STATIONS[e], cm=curMatch(e), cur=(cm.m||{}).id;
-  const list = MATCHES.filter(m=>m.el===e).sort((x,y)=>x.t-y.t);
+  const s=STATIONS[e], test = ss.stTab==='test';
+  const list = test ? TEST_MATCHES.filter(m=>m.el===e) : MATCHES.filter(m=>m.el===e).sort((x,y)=>x.h-y.h || x.t-y.t);
   const done = list.filter(m=>res(e,m.a)).length;
-  // 關主只要看：現在這一場、點贏的隊；其他場次收起來
-  const head = `<div class="st-simple"><b>${e}關・${s.game}</b><span>${done} / ${list.length} 場</span></div>`;
-  const top = cm.m ? `<div class="st-label">${cm.next?`下一場 ${cm.m.h?hm(cm.m.t):''}`:'現在這一場'}</div>${soloRow(e,cm.m,cur)}<p class="muted" style="text-align:center;margin:4px 0 14px">點贏的那一隊；再點一次取消</p>`
-    : `<div class="card" style="text-align:center">目前沒有要比的場次</div>`;
-  const rest = list.filter(m=>m.id!==cur);
-  return `<div class="e${e} st-plain">${head}${top}<details class="st-all"><summary>全部場次（改登記）</summary>${rest.map(m=>soloRow(e,m,null)).join('')}</details>
-    <div class="sub-sec">測試場（TEST1～TEST6，練習用、不列入成績）</div>${TEST_MATCHES.filter(m=>m.el===e).map(m=>soloRow(e,m,null)).join('')}</div>`;
+  const head = `<div class="st-simple"><b>${e}關・${s.game}</b><span>${done} / ${list.length} 場</span></div>
+    <div class="seg st-tabs"><button class="${test?'':'on'}" onclick="ss.stTab='real';render();window.scrollTo(0,0)">正式</button><button class="${test?'on':''}" onclick="ss.stTab='test';render();window.scrollTo(0,0)">測試</button></div>
+    <p class="muted" style="text-align:center;margin:6px 0 12px">點贏的那一隊；再點一次取消</p>`;
+  const body = test ? `<div class="sub-sec">測試場（TEST1～TEST6，練習用、不列入成績）</div>${list.map(m=>soloRow(e,m,null)).join('')}`
+    : [1,2].map(h=>`<div class="sub-sec">${h===1?'上半場（第 1–10 戲班）':'下半場（第 11–20 戲班）'}</div>${list.filter(m=>m.h===h).map(m=>soloRow(e,m,null)).join('')}`).join('');
+  return `<div class="e${e} st-plain">${head}${body}</div>`;
 }
 function soloRow(e,m,cur){ const ra=res(e,m.a), w = ra ? (ra.win?m.a:m.b) : null, now = m.id===cur;
     return `<div class="card solo-row${now?' cur':''}" id="row-${m.id}">
