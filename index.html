@@ -163,6 +163,9 @@ label.chk.sm{font-size:15px;padding:4px 0}
 .dash{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;align-items:start}
 .dash>div>.card:last-child{margin-bottom:0}
 .dash-b{position:sticky;top:72px}
+[data-view=tablet] .dash-a,[data-view=tablet] .dash-b,[data-view=phone] .dash-a,[data-view=phone] .dash-b{display:contents}
+[data-view=tablet] .dash-b>*,[data-view=phone] .dash-b>*{order:1}
+[data-view=tablet] .dash .task-wrap,[data-view=phone] .dash .task-wrap{order:2}
 
 /* 時間軸 */
 .tl{position:relative}
@@ -426,7 +429,7 @@ input.slot.sin:focus{background:rgba(210,161,62,.18);border-bottom-color:var(--g
 [data-view=desktop] .map-box{min-width:0}
 
 /* ===== 平板 ===== */
-[data-view=tablet] .dash{grid-template-columns:minmax(0,1fr)}
+[data-view=tablet] .dash{display:flex;flex-direction:column;gap:20px}
 [data-view=tablet] .dash-b{position:static}
 [data-view=tablet] .g5{grid-template-columns:repeat(3,1fr)}
 [data-view=tablet] .g10{grid-template-columns:repeat(5,1fr)}
@@ -459,7 +462,7 @@ input.slot.sin:focus{background:rgba(210,161,62,.18);border-bottom-color:var(--g
 [data-view=phone] .hero-no b{font-size:30px}
 [data-view=phone] .hero h2{font-size:20px;letter-spacing:2px}
 [data-view=phone] .cd-bar{grid-template-columns:1fr}
-[data-view=phone] .dash{grid-template-columns:minmax(0,1fr);gap:0}
+[data-view=phone] .dash{display:flex;flex-direction:column;gap:0}
 [data-view=phone] .dash>div>.card:last-child{margin-bottom:18px}
 [data-view=phone] .dash-b{position:static}
 [data-view=phone] .g5{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -2150,7 +2153,7 @@ function vMap(){
     <div class="muted map-hint">${myRoute?'照上方 ①→⑤ 的順序闖關；點上方順序，看這一關的時間和前後站':'點地圖上的金、木、水、火、土標記，看這一關的地點和各場時間'}</div>
   </div>`;
   if(!myRoute) return mineHero() + mapCard;
-  return `${mineHero()}<div class="dash"><div class="dash-a">${mapCard}</div><div class="dash-b">${mineTL()}${taskCards()}</div></div>`;
+  return `${mineHero()}<div class="dash"><div class="dash-a">${mapCard}${taskCards()}</div><div class="dash-b">${mineTL()}</div></div>`;
 }
 // 放大地圖：複製目前的地圖與標記，開成全螢幕；zoom 是地圖寬度（螢幕寬的幾倍）
 let BMZ = 2;
