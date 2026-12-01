@@ -80,7 +80,7 @@ nav.tabs button.on{background:linear-gradient(180deg,#fff0c4,var(--gold-l) 40%,v
 nav.tabs:has(button:only-child){visibility:hidden;min-height:57px}
 
 main{max-width:1240px;margin:0 auto;padding:24px 20px 70px}
-main[data-tab=quiz],main[data-tab=hunt]{max-width:900px}
+main[data-tab=quiz]{max-width:900px}
 
 /* ===== 卡片：白紙＋金色 HUD 角框 ===== */
 .card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:18px;
@@ -369,22 +369,6 @@ table.rank tr.top1 td{background:#fff2c8}table.rank tr.top2 td{background:#f4efe
 .decree small::before,.decree small::after{content:"";flex:1;min-width:20px;height:1px;background:var(--brick);opacity:.55}
 .decree-seal{position:absolute;right:16px;bottom:12px;width:48px;height:48px;border:2.5px solid #c8281c;color:#c8281c;border-radius:4px;display:grid;place-items:center;font-size:14px;line-height:1.1;text-align:center;transform:rotate(-8deg);opacity:.85}
 
-/* 頒獎典禮 */
-.award{position:fixed;inset:0;z-index:80;background:var(--lattice-d),radial-gradient(ellipse at center,#5a1a12 0%,#2a0a06 70%,#140403 100%);color:#fff6df;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;user-select:none}
-.aw-close{position:absolute;top:16px;right:20px;background:transparent;border:1px solid rgba(243,215,154,.5);color:var(--gold-l);width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
-.aw-hint{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:rgba(243,215,154,.5);letter-spacing:4px;font-size:15px}
-.aw-stage{text-align:center;padding:20px}
-.aw-intro h1{font-size:clamp(34px,6vw,72px);letter-spacing:10px;color:var(--gold-l);margin:18px 0 8px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
-.aw-intro p{font-size:clamp(18px,2.4vw,28px);letter-spacing:6px;color:#e9c98a}
-.seal.big{width:120px;height:120px;font-size:40px;margin:0 auto;border-width:4px}
-.aw-card{animation:awIn .7s cubic-bezier(.3,1.4,.5,1)}
-@keyframes awIn{from{opacity:0;transform:scale(.6) rotateX(70deg)}to{opacity:1;transform:none}}
-.aw-label{font-size:clamp(24px,3.6vw,46px);letter-spacing:10px;color:#e9c98a}
-.aw-name{font-family:var(--serif);font-size:clamp(56px,11vw,150px);font-weight:900;letter-spacing:10px;margin:14px 0;background:linear-gradient(180deg,#fff6df,#f3d79a 60%,#c8962e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 20px rgba(0,0,0,.6))}
-.aw-detail{font-size:clamp(18px,2.4vw,30px);color:#f3d9b0;letter-spacing:3px}
-.aw-card.gold .aw-label{color:#ffd76a}
-.cf{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:cfFall linear forwards;pointer-events:none}
-@keyframes cfFall{to{top:110%;transform:rotate(720deg) translateX(60px)}}
 
 /* ===== 線上寶箱：機關深色面板 ===== */
 .dark{position:relative;max-width:820px;margin:0 auto;background:var(--lattice-d),radial-gradient(ellipse at top,#c63a2c 0%,#8e1f17 50%,#5d1310 100%);border:1px solid rgba(210,161,62,.45);border-radius:20px;padding:18px 18px 2px;color:#efe3cf;box-shadow:0 24px 50px -28px rgba(0,0,0,.9)}
@@ -919,31 +903,17 @@ const soloOf = (el,c) => SOLO.find(x=>x.el===el && x.c===srcOf(c));
 const hm = m => `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
 
 // 地圖標記位置（%：左, 上；標記尖端的位置）。小九份地圖上沒有標，火關先放在廟埕廣場旁，確認位置後改這裡
-const defaultMapPos = () => ({
-  sunny:{金:[42.3,35.5],木:[55.5,61.0],水:[24.9,25.2],火:[23.0,52.4],土:[39.5,61.0]},
-  rain: {金:[42.3,35.5],木:[55.5,61.0],水:[24.9,25.2],火:[23.0,52.4],土:[39.5,61.0]}
-});
+const defaultMapPos = () => ({金:[42.3,35.5],木:[55.5,61.0],水:[24.9,25.2],火:[23.0,52.4],土:[39.5,61.0]});
 const TENT = {金:true, 水:true};
 const DEFAULTS = () => ({
   settings:{
-    weather:'sunny',       // 已沒有雨備，固定晴天版
-    hunt:[   // 題型範本：【　】處請實地踩點後填入展場實際內容，並在後台填正解
-      {zone:'童年回憶｜細節觀察', q:'「童年回憶」區有一張楊麗花小時候登臺的劇照，照片中她扮演的角色，手上拿著什麼道具？', a:''},
-      {zone:'童年回憶｜數字計算', q:'楊麗花第一次登臺時的年齡，乘上展場年表中她「第一次上電視演出」那一年的西元年末兩碼，答案是多少？', a:''},
-      {zone:'電視歌仔戲黃金年代｜排序', q:'將展場介紹的三齣電視歌仔戲：(A)【劇名】(B)【劇名】(C)【劇名】，依首播年代由早到晚排列（填代號，例如 BAC）。', a:''},
-      {zone:'電視歌仔戲黃金年代｜情境', q:'重現的電視攝影棚佈景是哪一齣戲？楊麗花在這齣戲裡飾演的角色叫什麼名字？（兩個都答對才算）', a:''},
-      {zone:'大舞臺公演｜觀察計數', q:'展出的戲服中，繡有「龍」紋樣的一共有幾套？', a:''},
-      {zone:'藝術成就與文化能量｜關鍵字', q:'在獎項區找出楊麗花獲得的「國家級」獎項，寫出獎項完整名稱（少一個字都不算）。', a:''},
-      {zone:'串聯題', q:'把第 1、4、6 題答案的「第一個字」依序串起來，會得到哪三個字？', a:''},
-      {zone:'AI 互動區｜任務', q:'和楊麗花「同臺共演」拍照：全員必須一起擺出歌仔戲「亮相」動作，拍好後給關主確認。', a:'', photo:true}
-    ],
+
     guessTable:[10,9,8,7,6,5],   // index = 勝場數 0~5：可猜次數＝10－贏的關數
     pins:{金:'1111',木:'2222',水:'3333',火:'4444',土:'5555',box:'6666',admin:'0000'},
     mapPos:defaultMapPos()
   },
   results:{金:{},木:{},水:{},火:{},土:{}},   // results[el][班] = {win, comp, ts}
   box:{},                                   // box[班] = {start,end,status,guesses:[]}
-  hunt:{},                                  // hunt[班] = {ans:{}, photo:{}, submitted}
   extra:{},                                 // extra[班] = 額外次數(可負)
   soup:{}                                   // soup[班] = 海龜湯紀錄 {start,end,solved,asks,solves,digit}
 });
@@ -1093,13 +1063,13 @@ var ENGINE = (function(){
   function pub(S, me, src, opt){
     opt = opt || {};
     var now = Date.now(), full = opt.full !== false, cv = copyVer(S.copy);
-    var o = {settings:{guessTable:S.settings.guessTable, hunt:full ? S.settings.hunt : [], testMode:!!S.settings.testMode},
-             results:S.results, box:S.box, hunt:S.hunt, extra:S.extra, extraAll:+S.extraAll||0, soup:full ? soupPub(S) : {}, soupIntro:full ? soupIntros(S) : {}, cv:cv, now:now, mine:[]};
+    var o = {settings:{guessTable:S.settings.guessTable, testMode:!!S.settings.testMode},
+             results:S.results, box:S.box, extra:S.extra, extraAll:+S.extraAll||0, soup:full ? soupPub(S) : {}, soupIntro:full ? soupIntros(S) : {}, cv:cv, now:now, mine:[]};
     if(opt.cv !== cv) o.copy = S.copy || {};
     me = teamOfCode(S, me);
     if(!full){
       var only = function(m){ var x = {}; if(me && m && m[me]!==undefined) x[me] = m[me]; return x; };
-      o.box = only(S.box); o.hunt = only(S.hunt);
+      o.box = only(S.box);
     }
     if(me===TEST){
       o.test = true;
@@ -1257,22 +1227,6 @@ var ENGINE = (function(){
         else if(b.guesses.length>=allowed(S,c)){ b.status='failed'; b.end=now; }
         return {ok:true, dirty:true, a:r.a, b:r.b, status:b.status};
       }
-      case 'huntSave': {
-        if(!okTeam(c)) return {ok:false, msg:'請先用戲班密碼登入'};
-        var h = S.hunt[c] = S.hunt[c] || {ans:{}, photo:{}, submitted:null};
-        if(h.submitted) return {ok:true};
-        h.ans = p.ans || {}; h.photo = p.photo || {};
-        return {ok:true, dirty:true};
-      }
-      case 'huntSubmit': {
-        if(!okTeam(c)) return {ok:false, msg:'請先用戲班密碼登入'};
-        var h2 = S.hunt[c] = S.hunt[c] || {ans:{}, photo:{}, submitted:null};
-        if(h2.submitted) return {ok:true};
-        if(p.ans) h2.ans = p.ans;
-        if(p.photo) h2.photo = p.photo;
-        h2.submitted = now; h2.auto = !!p.auto;
-        return {ok:true, dirty:true};
-      }
       case 'answer': {
         if(!okTeam(c)) return {ok:false, msg:'請先用戲班密碼登入'};
         if(ELEMS.indexOf(p.el)<0) return {ok:false, msg:'關卡錯誤'};
@@ -1296,7 +1250,7 @@ var ENGINE = (function(){
         if(!isTestC(tme) && !staff) return {ok:false, msg:'只有測試帳號可以重設'};
         // 測試帳號只重設自己；工作人員一次重設全部測試帳號
         (isTestC(tme) ? [tme] : [TEST].concat(Object.keys(TT).map(Number))).forEach(function(t){
-          delete S.box[t]; delete S.hunt[t]; if(S.answers) delete S.answers[t]; delete S.soup[t];
+          delete S.box[t]; if(S.answers) delete S.answers[t]; delete S.soup[t];
           ['火','土'].forEach(function(e){ if(S.results[e]) delete S.results[e][t]; });
         });
         return {ok:true, dirty:true};
@@ -1308,7 +1262,6 @@ var ENGINE = (function(){
           case 'teams': x = checkTeams(p.teams||{}); if(x) return {ok:false, msg:x}; S.settings.teams = p.teams; break;
           case 'guessTable': S.settings.guessTable = (p.table||[]).slice(0,6).map(function(v){ return Math.max(0, parseInt(v,10)||0); }); break;
           case 'testMode': S.settings.testMode = !!p.on; break;
-          case 'hunt': S.settings.hunt = p.hunt || []; break;
           case 'adminPin': if(!String(p.newPin||'').trim()) return {ok:false, msg:'密碼不可空白'}; S.settings.pins.admin = String(p.newPin).trim(); break;
           case 'extra': S.extra[+p.target] = (+S.extra[+p.target]||0) + (+p.d||0); closeIfOut(S, +p.target, now); break;
           case 'extraAll': S.extraAll = (+S.extraAll||0) + (+p.d||0); for(var k=1;k<=20;k++) closeIfOut(S, k, now); break;
@@ -1318,15 +1271,14 @@ var ENGINE = (function(){
             rb.status='playing'; rb.end=null; break;
           }
           case 'resetBox': delete S.box[+p.target]; break;
-          case 'resetHunt': delete S.hunt[+p.target]; break;
           case 'resetFire': if(S.results['火']) delete S.results['火'][+p.target]; break;
           case 'resetSoup': delete S.soup[+p.target]; if(S.results['土']) delete S.results['土'][+p.target]; break;
-          case 'resetAll': S.results={金:{},木:{},水:{},火:{},土:{}}; S.box={}; S.extra={}; S.extraAll=0; S.hunt={}; S.answers={}; S.soup={}; break;
+          case 'resetAll': S.results={金:{},木:{},水:{},火:{},土:{}}; S.box={}; S.extra={}; S.extraAll=0; S.answers={}; S.soup={}; break;
           case 'resetAnswers': if(S.answers) delete S.answers[+p.target]; break;
           case 'import': {
             var d = p.data||{};
             if(!d.results) return {ok:false, msg:'檔案格式不正確'};
-            S.results=d.results; S.box=d.box||{}; S.hunt=d.hunt||{}; S.extra=d.extra||{}; S.extraAll=+d.extraAll||0; S.answers=d.answers||{}; S.soup=d.soup||{};
+            S.results=d.results; S.box=d.box||{}; S.extra=d.extra||{}; S.extraAll=+d.extraAll||0; S.answers=d.answers||{}; S.soup=d.soup||{};
             if(d.settings && d.settings.teams && !checkTeams(d.settings.teams)) S.settings.teams = d.settings.teams;
             break;
           }
@@ -1348,7 +1300,7 @@ var ENGINE = (function(){
 const API_URL = 'https://script.google.com/macros/s/AKfycbwJ4flfzZeYpGh2hBcUebdFeq1Ye4kZhji5Qu-U32vApmqLIDa1Tspk455eUVen4zyS/exec';   // ← 部署 GAS 後，把「網頁應用程式」網址貼在這裡
 const REMOTE = !!API_URL;
 const SNAPKEY = 'huangfu-snap';   // 這台裝置上次收到的畫面資料：打開時先顯示，背景再更新
-const PINKEY = 'huangfu-pin', CODEKEY = 'huangfu-code', MAPKEY = 'huangfu-mappos4';
+const PINKEY = 'huangfu-pin', CODEKEY = 'huangfu-code', MAPKEY = 'huangfu-mappos5';
 let PIN  = (()=>{ try{ return localStorage.getItem(PINKEY) || sessionStorage.getItem(PINKEY) || ''; }catch(e){ return ''; } })();
 let CODE = (()=>{ try{ return localStorage.getItem(CODEKEY) || ''; }catch(e){ return ''; } })();
 // 本機示範模式用的假資料（正式密碼只放在試算表）
@@ -1366,19 +1318,19 @@ function loadLocal(){
   try{
     const o = JSON.parse(localStorage.getItem(KEY)||'null');
     if(o) return {questions:d.questions, settings:{...d.settings, test:d.settings.test, ...o.settings, pins:{...d.settings.pins, ...(o.settings||{}).pins}, teams:{...d.settings.teams, ...(o.settings||{}).teams}},
-      results:{...d.results, ...o.results}, box:o.box||{}, hunt:o.hunt||{}, extra:o.extra||{}, extraAll:+o.extraAll||0, answers:o.answers||{}, soup:o.soup||{}, soupQ:d.soupQ, soupQA:d.soupQA};
+      results:{...d.results, ...o.results}, box:o.box||{}, extra:o.extra||{}, extraAll:+o.extraAll||0, answers:o.answers||{}, soup:o.soup||{}, soupQ:d.soupQ, soupQA:d.soupQA};
   }catch(e){}
   return d;
 }
 function saveLocal(){ try{ const {questions, soupQ, soupQA, ...keep} = DB; localStorage.setItem(KEY, JSON.stringify(keep)); }catch(e){ toast('⚠ 無法儲存！請勿使用無痕視窗'); } }
 let DB = REMOTE ? null : loadLocal();
-function loadMapPos(){ const d=defaultMapPos(); try{ const o=JSON.parse(localStorage.getItem(MAPKEY)||'{}'); return {sunny:{...d.sunny,...o.sunny}, rain:{...d.rain,...o.rain}}; }catch(e){ return d; } }
+function loadMapPos(){ const d=defaultMapPos(); try{ const o=JSON.parse(localStorage.getItem(MAPKEY)||'{}'); return {...d, ...o}; }catch(e){ return d; } }
 function saveMapPos(){ try{ localStorage.setItem(MAPKEY, JSON.stringify(S.settings.mapPos)); }catch(e){} }
 // S＝畫面用的資料：公開資料＋（工作人員登入後）各戲班設定
-let S = (()=>{ const d=DEFAULTS(); return {settings:{weather:d.settings.weather, guessTable:d.settings.guessTable, hunt:d.settings.hunt, teams:{}, mapPos:defaultMapPos()},
-  results:d.results, box:{}, hunt:{}, extra:{}, extraAll:0, soup:{}, mySoup:null, mine:[]}; })();
+let S = (()=>{ const d=DEFAULTS(); return {settings:{guessTable:d.settings.guessTable, teams:{}, mapPos:defaultMapPos()},
+  results:d.results, box:{}, extra:{}, extraAll:0, soup:{}, mySoup:null, mine:[]}; })();
 let SKEW = 0;   // 伺服器時間－這台裝置時間（海龜湯倒數用）
-let HUNT_PENDING = false, MINE_READY = false, PENDING = 0, LASTWRITE = 0;   // LASTWRITE：最後一次登記完成的時間，比它早送出的自動更新結果不採用； PENDING：關主登記送出中，期間自動更新先不覆蓋畫面
+let MINE_READY = false, PENDING = 0, LASTWRITE = 0;   // LASTWRITE：最後一次登記完成的時間，比它早送出的自動更新結果不採用； PENDING：關主登記送出中，期間自動更新先不覆蓋畫面
 // 文案套到關卡名稱、海龜湯規則（每次拿到伺服器資料都重套）
 function applyCopy(){
   ELEMS.forEach(e=>{ STATIONS[e].title=T(e+'關-名稱'); STATIONS[e].game=T(e+'關-遊戲'); STATIONS[e].place=T(e+'關-地點'); });
@@ -1389,15 +1341,14 @@ function applyState(st){
   if(st.copy){ S.copy = st.copy; applyCopy(); }
   if(st.cv && st.copy) S.cv = st.cv;
   S.results = {...DEFAULTS().results, ...st.results};
-  const keep = HUNT_PENDING && typeof MY==='number' ? S.hunt[MY] : null;
-  S.box = st.box||{}; S.hunt = st.hunt||{}; if(keep) S.hunt[MY] = keep;
+  S.box = st.box||{};
   S.extra = st.extra||{}; S.extraAll = +st.extraAll||0;
   S.soup = st.soup||{}; S.mySoup = st.mySoup||null; S.soupIntro = st.soupIntro||{}; if(st.now) SKEW = st.now - Date.now();
   const nq = l => (l||[]).filter(m=>!m.soup).length, before = nq(S.mine), after = nq(st.mine);   // 土關給的是數字不是題目，不跳通知
   S.mine = st.mine||[];
   if(typeof MY==='number' && MINE_READY && after > before) toast('🎁 收到新題目！請到「我的題目」查看');
   if(typeof MY==='number') MINE_READY = true;
-  S.settings.testMode = !!st.settings.testMode; S.settings.guessTable = st.settings.guessTable; S.settings.hunt = st.settings.hunt;
+  S.settings.testMode = !!st.settings.testMode; S.settings.guessTable = st.settings.guessTable;
 }
 // LASTV：上次拿到的資料版本；1 分鐘內有拿過完整資料，自動更新就帶版本去問「有沒有變」
 let LASTV = '', LAST_FULL = 0;
@@ -1452,7 +1403,7 @@ async function refresh1(force){
   if(!r.ok){ FAILS++; return; }
   FAILS = 0;
   if(r.same) return;
-  const sig = JSON.stringify([S.results,S.box,S.hunt,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.hunt,S.settings.testMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
+  const sig = JSON.stringify([S.results,S.box,S.extra,S.extraAll,S.mine,S.soup,S.mySoup,S.settings.guessTable,S.settings.testMode,ss.myStation?(curMatch(ss.myStation).m||{}).id:'']);
   if(force || sig!==LASTSIG){
     if(canRerender()){ LASTSIG = sig; render(); }
     else if(tab==='soup' && soupPatch()) LASTSIG = sig;   // 正在海龜湯輸入框打字：只更新對話，不關鍵盤
@@ -1512,7 +1463,7 @@ applyView();
 /* ===== UI 共用 ===== */
 let tab = 'map';
 const ss = {station:null, pickEl:null, editGroup:null, draft:null, boxCls:null, admin:false};
-const TABS = [['map','園區地圖'],['quiz','我的題目'],['soup','海龜湯'],['box','線上寶箱'],['hunt','尋寶單'],['staff','關主後台']];
+const TABS = [['map','園區地圖'],['quiz','我的題目'],['soup','海龜湯'],['box','線上寶箱'],['staff','關主後台']];
 // 分頁圖示（金線線稿）
 const ICONS = {gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8zM12 8c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8z"/>',
   pin:'<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',
@@ -1522,7 +1473,6 @@ const ICONS = {gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="
   bus:'<rect x="4" y="4" width="16" height="13" rx="2.5"/><path d="M4 11h16M8 17v3M16 17v3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',
   bowl:'<path d="M3 12h18a9 9 0 0 1-18 0zM8 21h8M9 9l3-7M13 9l4-6"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
-  rain:'<path d="M7 15a4 4 0 0 1 .4-8A6 6 0 0 1 19 9a3 3 0 0 1-1 6z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
   trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
   medal:'<circle cx="12" cy="15" r="5"/><path d="M8.5 3 12 10l3.5-7"/><path d="M12 12.6l.8 1.7 1.9.2-1.4 1.3.4 1.8-1.7-.9-1.7.9.4-1.8-1.4-1.3 1.9-.2z"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
@@ -1536,7 +1486,6 @@ const ICONS = {gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="
   quiz:'<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.5-4-6-4-5.5-1.5S12 9 12 9zm0 0c1.5-4 6-4 5.5-1.5S12 9 12 9z"/>',
   box:'<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3"/><circle cx="12" cy="15" r="1.6"/>',
   soup:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M16 8c0-2 2-2 2-4"/>',
-  hunt:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7"/><path d="M6 4a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2zM8 7v11a2 2 0 0 1-2 2M11 9h5M11 13h5"/>',
   staff:'<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>'
 };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||''}</svg>`;
@@ -1564,14 +1513,14 @@ function render(){
   const mb=document.getElementById('mybtn'); if(mb) mb.disabled = MY!==null;   // 登入後只顯示身分，不能點；要換帳號按「登出」
   if(mb) mb.textContent = isTest(MY) ? testName(MY) : typeof MY==='number' ? `第 ${MY} 戲班` : (MY==='staff' ? (ss.myStation ? `${ss.myStation}關關主` : '工作人員') : '選擇戲班');
   // 非工作人員不顯示「關主後台」分頁
-  const tabs = MY==='staff' && ss.myStation ? [['staff','關卡登記']] : TABS.filter(([k])=> (k!=='staff' || MY==='staff') && (k!=='quiz' || typeof MY==='number') && (k!=='soup' || (typeof MY==='number' && !!S.mySoup?.started)) && (k!=='hunt' || (typeof MY==='number' && WX()==='rain')) && (k==='map' || !preview()));
+  const tabs = MY==='staff' && ss.myStation ? [['staff','關卡登記']] : TABS.filter(([k])=> (k!=='staff' || MY==='staff') && (k!=='quiz' || typeof MY==='number') && (k!=='soup' || (typeof MY==='number' && !!S.mySoup?.started)) && (k==='map' || !preview()));
   if(!tabs.some(([k])=>k===tab)) tab=tabs[0][0];
   const newQ = tab==='quiz' ? 0 : unreadCount(); if(tab==='quiz' && typeof MY==='number') markSeen();
   document.getElementById('tabs').innerHTML = tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="setTab('${k}')">${tabIcon(k)}<span>${k==='map'&&typeof MY==='number'?'闖關行程':k==='soup'&&!S.mySoup?.started?'土關':n}</span>${k==='quiz'&&newQ?`<i class="nbadge">${newQ}</i>`:''}</button>`).join('');
   const m = document.getElementById('main'); m.dataset.tab = tab;
   // 重畫前記住橫向捲動位置（手機上闖關順序、地圖要左右拉），重畫後放回去
   const keepX = ['.steps','.map-scroll'].map(q=>{ const el=m.querySelector(q); return el ? el.scrollLeft : null; });
-  m.innerHTML = ({staff:vStaff, box:vBox, map:vMap, rank:vRank, hunt:vHunt, quiz:vQuiz, soup:vSoup})[tab]();
+  m.innerHTML = ({staff:vStaff, box:vBox, map:vMap, quiz:vQuiz, soup:vSoup})[tab]();
   ['.steps','.map-scroll'].forEach((q,i)=>{ const el=m.querySelector(q); if(el && keepX[i]) el.scrollLeft=keepX[i]; });
   const f = m.querySelector('[data-focus]'); if(f) f.focus();
   // 關主畫面：現在這一場換了就自動捲過去
@@ -1588,8 +1537,8 @@ function vStation(){
       <div class="row" style="justify-content:center;margin-bottom:16px"><button class="btn ${S.settings.testMode?'':'ghost'} sm" onclick="setTestMode(${!S.settings.testMode})">${ic('flask')} 測試模式：${S.settings.testMode?'開（關主只看到測試場）':'關'}</button><button class="btn line sm" onclick="clearAllTests()">🧹 清除全部測試資料</button></div>
       <div class="grid g5">${ELEMS.map(e=>{const duel=DUEL.includes(e), n=duel?MATCHES.filter(m=>m.el===e && res(e,m.a)).length:soloDone(e).length, tot=duel?10:20;return `
         <button class="el-card e${e}" onclick="ss.station='${e}';render()">
-          <div class="el-seal">${e}</div><div class="el-game" style="color:var(--ec);margin-bottom:8px">${titleOf(e,WX())}<br><small>${STATIONS[e].game}</small></div>
-          <div class="el-place">${ic('pin')} ${placeOf(e,WX())}</div>
+          <div class="el-seal">${e}</div><div class="el-game" style="color:var(--ec);margin-bottom:8px">${titleOf(e)}<br><small>${STATIONS[e].game}</small></div>
+          <div class="el-place">${ic('pin')} ${placeOf(e)}</div>
           <div class="el-prog"><i style="width:${n/tot*100}%"></i></div><div class="el-cnt">${duel?`已登記 ${n} / 10 場`:`已完成 ${n} / 20 班`}</div>
         </button>`}).join('')}</div></div>`;
   }
@@ -1599,8 +1548,8 @@ function vStation(){
   const done = list.filter(m=>res(e,m.a)).length;
   return `<div class="e${e}"><div class="card st-head">
       <div class="el-seal">${e}</div>
-      <div style="flex:1;min-width:220px"><h2>${s.game}．${titleOf(e,WX())}</h2>
-        <div class="st-meta"><span>${ic('pin')} ${placeOf(e,WX())}</span><span>勝隊獎勵：${SUBJ_NAME[SUBJ_OF[e]]}題目＋密碼算式</span><span>已登記 ${done} / 10 場</span></div><div class="muted" style="margin-top:4px">每一場直接點贏的那一隊；點另一隊可改，再點一次同一隊可取消</div></div>
+      <div style="flex:1;min-width:220px"><h2>${s.game}．${titleOf(e)}</h2>
+        <div class="st-meta"><span>${ic('pin')} ${placeOf(e)}</span><span>勝隊獎勵：${SUBJ_NAME[SUBJ_OF[e]]}題目＋密碼算式</span><span>已登記 ${done} / 10 場</span></div><div class="muted" style="margin-top:4px">每一場直接點贏的那一隊；點另一隊可改，再點一次同一隊可取消</div></div>
       <button class="btn ghost sm" onclick="ss.station=null;ss.editGroup=null;render()">← 換關卡</button></div>
     ${[1,2].map(h=>`<div class="sub-sec">${h===1?'第一梯（第 1–10 戲班）':'第二梯（第 11–20 戲班）'}</div>
       ${list.filter(m=>m.h===h).map(m=>soloRow(e,m,null)).join('')}`).join('')}
@@ -2007,9 +1956,9 @@ function showPicker(){
   document.getElementById('tcode').focus();
 }
 function itinerary(c){
-  const W=WX(), sh=shopOf(c), h=halfOf(c);
+  const sh=shopOf(c), h=halfOf(c);
   const it=[{t:540,end:550,icon:'gate',title:'到傳藝入園（不集合說明）',place:'園區入口'}];
-  routeOf(c).forEach((r,i)=>it.push({t:r.t,end:r.t+SLOT_MIN,el:r.el,n:i+1,opp:r.opp,title:titleOf(r.el,W)+(r.opp?`（對第 ${r.opp} 戲班）`:r.el==='火'?'（拍照解題）':'（找關主拿土關密碼）'),place:placeOf(r.el,W)}));
+  routeOf(c).forEach((r,i)=>it.push({t:r.t,end:r.t+SLOT_MIN,el:r.el,n:i+1,opp:r.opp,title:titleOf(r.el)+(r.opp?`（對第 ${r.opp} 戲班）`:r.el==='火'?'（拍照解題）':'（找關主拿土關密碼）'),place:placeOf(r.el)}));
   it.push({t:BOX_T[h],end:BOX_T[h]+10,self:true,icon:'box',title:'五行鎖靈箱・線上解箱',place:'「線上寶箱」分頁',box:true});
   // 逛街＋楊麗花展：第一梯解寶箱後到 10:50 集合；第二梯入園後、開始闖關前
   if(h===1) it.push({t:BOX_T[h]+1,end:GATHER,self:true,icon:'medal',title:'自由逛街（楊麗花展個人賽自由參加）',place:''});
@@ -2111,7 +2060,7 @@ function vQuiz(){
     ${mine.slice().sort((a,b)=>order.indexOf(a.el)-order.indexOf(b.el) || a.ver-b.ver).map(m=>{ const q=m.q||{};
       return `<div class="card q-card e${m.el}">
         <div class="q-hd"><div class="el-seal">${m.el}</div>
-          <div><h2>${titleOf(m.el,WX())}・${m.soup?'海龜湯（社會）':`${SUBJ_NAME[m.subj]}題目 ${m.ver}`}</h2></div></div>
+          <div><h2>${titleOf(m.el)}・${m.soup?'海龜湯（社會）':`${SUBJ_NAME[m.subj]}題目 ${m.ver}`}</h2></div></div>
         ${m.soup ? '' : m.q ? `
         ${q.intro?`<div class="muted" style="margin-top:14px;line-height:1.8">${nl2br(q.intro)}</div>`:''}
         ${q.img?`<img src="${esc(imgSrc(q.img))}" alt="題目附圖" style="display:block;max-width:100%;margin:14px auto 0;border-radius:8px">`:''}
@@ -2136,14 +2085,8 @@ function setSimTime(v){
   toast(v ? `模擬時間已設為 ${v}` : '已恢復真實時間'); render();
 }
 const fmtCd = s => { s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return h ? `${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}` : `${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`; };
-function updateHuntCd(){
-  const el=document.getElementById('huntCd'); if(!el) return;
-  const left=+el.dataset.until - nowSec();
-  if(left<=0){ render(); return; }
-  el.textContent = fmtCd(left);
-}
 function updateCountdown(){
-  updateHuntCd(); updateSoupCd();
+  updateSoupCd();
   if(tab==='quiz'){ const k=taskSig(); if(ss.taskSig!==undefined && ss.taskSig!==k){ ss.taskSig=k; render(); return; } ss.taskSig=k; }   // 時段一到卡片自動出現
   const bw=document.getElementById('boxWaitCd');
   if(bw && ss.boxCls!=null){ const w=boxWait(ss.boxCls); if(w<=0) render(); else bw.textContent=fmtCd(w); }
@@ -2181,118 +2124,12 @@ function showStory(){
   document.body.appendChild(o);
 }
 
-/* ===== 楊麗花展・戲迷尋寶單 ===== */
-const HQ = () => S.settings.hunt || [];
-const huntOf = c => (S.hunt[c] = S.hunt[c] || {ans:{}, photo:{}, submitted:null});
-const normA = v => String(v??'').replace(/[\s，,。．.、！!？?「」『』"'（）()]/g,'').toLowerCase();
-function huntCorrect(q, c, i){
-  const h = huntOf(c);
-  if(q.photo) return !!h.photo[i];
-  const keys = String(q.a||'').split(/[\/／|]/).map(normA).filter(Boolean);
-  if(!keys.length) return null;          // 未設定正解
-  const v = normA(h.ans[i]); return !!v && keys.some(k=>v.includes(k));
-}
-function huntScore(c){
-  const qs=HQ(); let ok=0, graded=0;
-  qs.forEach((q,i)=>{ const r=huntCorrect(q,c,i); if(r!==null){ graded++; if(r) ok++; } });
-  return {ok, graded, total:qs.length};
-}
-// 各戲班只在自己的「楊麗花展」時段開放作答；時段結束自動交卷
-const huntWin = c => { if(isTest(c)) return {open:0, close:24*3600}; return halfOf(c)===1 ? {open:BOX_T[1]*60, close:GATHER*60} : {open:540*60, close:ROUND_START[2]*60}; };
-function huntPhase(c){ const w=huntWin(c), n=nowSec(); return n<w.open ? 'before' : n<w.close ? 'open' : 'after'; }
-function vHunt(){
-  if(typeof MY!=='number') return '';
-  const c=MY, h=huntOf(c), qs=HQ(), w=huntWin(c), ph=huntPhase(c);
-  if(ph==='after' && !h.submitted){ h.submitted=Date.now(); h.auto=true; HUNT_PENDING=false; api('huntSubmit', {auto:true, ans:h.ans, photo:h.photo}, {silent:true}); }
-  if(ph==='before' && !h.submitted){
-    return `<div class="card empty-state"><h2 class="sec">戲迷尋寶單</h2>
-      <div class="big">🔒</div>
-      <h3 style="margin:0">尚未開放</h3>
-      <p class="muted">第 ${c} 戲班的楊麗花展時段：<b>${hm(w.open/60)}–${hm(w.close/60)}</b><br>時間到了才能作答，請先依時間表行動</p>
-      <div class="cd" style="display:inline-block;margin-top:6px"><small>距離開放</small><b><em id="huntCd" data-until="${w.open}">${fmtCd(w.open-nowSec())}</em></b></div></div>`;
-  }
-  const done=!!h.submitted;
-  const sc = done ? huntScore(c) : null;
-  return `<div class="card"><h2 class="sec">戲迷尋寶單</h2>
-    <p class="muted" style="text-align:center;margin-top:-8px">楊麗花大師將「戲樓秘笈」與時空碎片藏在展場的經典場景中，細心觀察、找出傳奇線索！<br>展場停留 20 分鐘，時間到請離場，讓下一線進場。</p>
-    ${!done?`<div class="cd" style="margin:0 0 14px;text-align:center"><small>作答時間剩下（${hm(w.close/60)} 自動交卷）</small><b><em id="huntCd" data-until="${w.close}">${fmtCd(w.close-nowSec())}</em></b></div>`:''}
-    ${done?`<div class="hunt-result">${h.auto?'時間到，已自動交卷':'已交卷'}（${clock(h.submitted)}）　${sc.graded?`答對 <b>${sc.ok}</b> / ${sc.graded} 題`:'答案由關主確認'}${sc.graded<sc.total?`　<span class="muted">（${sc.total-sc.graded} 題待關主確認）</span>`:''}</div>`:''}
-    ${qs.map((q,i)=>{ const r = done ? huntCorrect(q,c,i) : null;
-      return `<div class="hq ${r===true?'ok':r===false?'ng':''}"><div class="hq-head"><span class="hq-no">${i+1}</span><span class="chip">${esc(q.zone)}</span>${r===true?'<span class="hq-mark">✓</span>':r===false?'<span class="hq-mark ng">✗</span>':''}</div>
-        <div class="hq-q">${esc(q.q)}</div>
-        ${q.photo ? `<label class="chk"><input type="checkbox" ${h.photo[i]?'checked':''} ${done?'disabled':''} onchange="huntOf(${c}).photo[${i}]=this.checked;huntQueue()">已拍照並給關主看</label>`
-          : `<input type="text" class="hq-in" value="${esc(h.ans[i]||'')}" ${done?'disabled':''} placeholder="寫下你找到的答案" oninput="huntOf(${c}).ans[${i}]=this.value;huntQueue()">`}</div>`; }).join('')}
-    ${done?'':`<div style="text-align:center;margin-top:14px"><button class="btn" style="font-size:19px;padding:12px 30px" onclick="huntSubmit()">交卷</button><div class="muted" style="margin-top:6px">作答會自動儲存，交卷後就不能修改</div></div>`}
-  </div>`;
-}
-function huntSubmit(){
-  const c=MY, h=huntOf(c), qs=HQ();
-  const blank = qs.filter((q,i)=> q.photo ? !h.photo[i] : !String(h.ans[i]||'').trim()).length;
-  if(!confirm(blank ? `還有 ${blank} 題沒填，確定要交卷嗎？` : '確定要交卷嗎？交卷後就不能修改。')) return;
-  HUNT_PENDING = false; clearTimeout(huntQueue._t);
-  api('huntSubmit', {ans:h.ans, photo:h.photo}).then(r=>{ if(r.ok) render(); });
-}
-// 作答停 1.5 秒後自動存到試算表
-function huntQueue(){
-  HUNT_PENDING = true; clearTimeout(huntQueue._t);
-  huntQueue._t = setTimeout(()=>{ const h=huntOf(MY); api('huntSave', {ans:h.ans, photo:h.photo}, {silent:true}).then(()=>{ HUNT_PENDING=false; }); }, 1500);
-}
-
-/* ===== 頒獎典禮 ===== */
-function awardList(){
-  const seq=[];
-  [1,2].forEach(h=>{
-    const top = Array.from({length:10},(_,i)=>i+1+(h-1)*10).filter(c=>boxStatus(c)==='opened').sort(cmp).slice(0,3);
-    [2,1,0].forEach(i=>{ if(top[i]) seq.push({label:`${h===1?'上半場':'下半場'}　第${['一','二','三'][i]}名`, c:top[i], rank:i, detail:`${clock(S.box[top[i]].end)} 打開寶箱`}); });
-  });
-  return seq;
-}
-function vAward(){
-  const seq=awardList();
-  return `<div class="card"><h2 class="sec">頒獎典禮</h2>
-    <p class="muted" style="text-align:center;margin-top:-8px">投影到大螢幕後按「開始頒獎」，每點一下畫面揭曉一個獎項<br>順序：上半場第三→二→一名 → 下半場第三→二→一名（照打開寶箱的先後排名）</p>
-    <div class="big-stat"><div>可頒發獎項<b>${seq.length} 個</b></div><div>已開箱戲班<b>${Array.from({length:20},(_,i)=>i+1).filter(c=>boxStatus(c)==='opened').length} / 20</b></div></div>
-    ${seq.length?'':'<div class="warn" style="text-align:center">目前還沒有戲班開箱或完成五關登記，無法頒獎</div>'}
-    <div style="text-align:center;margin-top:12px"><button class="btn gold" style="font-size:20px;padding:14px 34px" onclick="startAward()" ${seq.length?'':'disabled'}>🎖 開始頒獎（全螢幕）</button></div></div>`;
-}
-function startAward(){
-  const seq=awardList(); let idx=-1;
-  const o=document.createElement('div'); o.className='award'; o.id='award';
-  o.innerHTML = `<button class="aw-close" title="結束">✕</button><div class="aw-stage" id="awStage"></div><div class="aw-hint">點擊畫面繼續</div>`;
-  document.body.appendChild(o);
-  try{ o.requestFullscreen?.(); }catch(e){}
-  const stage=o.querySelector('#awStage');
-  const show = () => {
-    if(idx<0){ stage.innerHTML = `<div class="aw-intro"><div class="seal big">黃府<br>大戲</div><h1>賀壽大戲・頒獎典禮</h1><p>恭請各路戲班，共襄盛舉</p></div>`; return; }
-    if(idx>=seq.length){ stage.innerHTML = `<div class="aw-intro"><h1>恭喜所有戲班！</h1><p>感謝各位踏遍街市、通過五行試煉</p></div>`; confetti(o); return; }
-    const x=seq[idx];
-    stage.innerHTML = `<div class="aw-card ${x.rank===0?'gold':x.rank===-1?'speed':''}"><div class="aw-label">${x.label}</div><div class="aw-name">第 ${x.c} 戲班</div><div class="aw-detail">${x.detail}</div></div>`;
-    if(x.rank===0 || x.rank===-1) confetti(o);
-  };
-  const close = () => { try{ document.fullscreenElement && document.exitFullscreen(); }catch(e){} o.remove(); document.removeEventListener('keydown', key); };
-  const key = e => { if(e.key==='Escape') close(); else if(e.key===' '||e.key==='ArrowRight'||e.key==='Enter'){ idx=Math.min(seq.length, idx+1); show(); } };
-  o.addEventListener('click', e => { if(e.target.closest('.aw-close')) return close(); if(idx>=seq.length) return; idx++; show(); });
-  document.addEventListener('keydown', key);
-  show();
-}
-function confetti(host){
-  const colors=['#f3d79a','#e2b25a','#c8281c','#fff6df','#a8261d'];
-  for(let i=0;i<70;i++){
-    const p=document.createElement('i'); p.className='cf';
-    p.style.left=Math.random()*100+'%'; p.style.background=colors[i%colors.length];
-    p.style.animationDuration=(2.2+Math.random()*1.8)+'s'; p.style.animationDelay=(Math.random()*.6)+'s';
-    p.style.transform=`rotate(${Math.random()*360}deg)`;
-    host.appendChild(p); setTimeout(()=>p.remove(), 4800);
-  }
-}
-
 /* ===== 園區地圖 ===== */
 ss.mapSel = null;
-const WX = () => 'sunny';   // 沒有雨備
-const placeOf = (e, mode) => STATIONS[e].place;
-const titleOf = (e, mode) => STATIONS[e].title;
+const placeOf = e => STATIONS[e].place;
+const titleOf = e => STATIONS[e].title;
 function vMap(){
-  const mode = WX(), pos = S.settings.mapPos[mode];
+  const pos = S.settings.mapPos;
   const myRoute = rtOf() ? routeOf(rtOf()) : null;
   const ordOf = e => myRoute ? myRoute.findIndex(r=>r.el===e)+1 : 0;
   const routeSvg = myRoute ? `<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${myRoute.map(r=>pos[r.el].join(',')).join(' ')}" fill="none" stroke="#1fa89f" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg>` : '';
@@ -2303,7 +2140,7 @@ function vMap(){
   const curEl = myRoute ? (myRoute.find(r=>nowM0 < r.t+SLOT_MIN)||{}).el : null;
   const pins = ELEMS.map(e=>{ const [x,y]=pos[e]; return `
     <div class="pin e${e} ${side(e)} ${ss.mapSel===e?'sel':''} ${curEl===e?'cur':''} ${myRoute?'fixed':''}" data-el="${e}" style="left:${x}%;top:${y}%" ${myRoute?'':`onclick="ss.mapSel=ss.mapSel==='${e}'?null:'${e}';render()"`}>
-      <div class="lbl">${myRoute?`第${ordOf(e)}關 <b>${hm(myRoute[ordOf(e)-1].t)}</b>`:`${e}．${titleOf(e,mode)}${TENT[e]?' ⛺':''}`}</div><div class="ball"><span>${e}</span></div></div>`; }).join('');
+      <div class="lbl">${myRoute?`第${ordOf(e)}關 <b>${hm(myRoute[ordOf(e)-1].t)}</b>`:`${e}．${titleOf(e)}${TENT[e]?' ⛺':''}`}</div><div class="ball"><span>${e}</span></div></div>`; }).join('');
   const sel = ss.mapSel;
   let info = '';
   if(sel){
@@ -2318,7 +2155,7 @@ function vMap(){
     info = `<div class="pop e${sel} ${side}" style="${under}" role="dialog" aria-label="${sel}關資訊">
       <button class="pop-x" onclick="ss.mapSel=null;render()" aria-label="關閉">✕</button>
       <div class="info-hd"><div class="el-seal">${sel}</div>
-      <div><h2>${titleOf(sel,mode)}</h2><div class="muted">${ic('pin')} ${placeOf(sel,mode)}</div></div></div>
+      <div><h2>${titleOf(sel)}</h2><div class="muted">${ic('pin')} ${placeOf(sel)}</div></div></div>
       ${mine ? (()=>{ const it=itinerary(rtOf()), k=it.findIndex(x=>x.el===sel), pv=it[k-1], nx=it[k+1];
           const stop = (x,lab) => x ? `<div class="flow-s"><small>${lab}</small>${x.self?'':`<b>${hm(x.t)}</b> `}${x.el?`第${x.n}關・`:''}${x.title}</div>` : '';
           return `<div class="pop-flow">${stop(pv,'前一站')}<span class="flow-a">↓</span><div class="flow-s me"><small>你們這一站</small><b>${hm(mine.t)}～${hm(mine.t+SLOT_MIN)}</b> 第${ord}關</div><span class="flow-a">↓</span>${stop(nx,'下一站')}</div>${sel==='土' && !S.mySoup?.started ? soupScanBox() : ''}`; })()
@@ -2328,7 +2165,7 @@ function vMap(){
   const nowM = (()=>{ const d=nowD(); return d.getHours()*60+d.getMinutes(); })();
   const steps = myRoute ? `<div class="steps" aria-label="闖關順序">${myRoute.map((r,i)=>{ const st = nowM>=r.t+SLOT_MIN?'done':nowM>=r.t?'now':'';
       return `<button class="step e${r.el} ${st} ${sel===r.el?'on':''}" onclick="ss.mapSel=ss.mapSel==='${r.el}'?null:'${r.el}';render()">
-        <i>${i+1}</i><span class="el-seal">${r.el}</span><span class="step-t"><b>${hm(r.t)}</b><small>${titleOf(r.el,mode)}</small></span>${st==='now'?'<em>進行中</em>':''}</button>`; }).join('<span class="step-a" aria-hidden="true"></span>')}</div>` : '';
+        <i>${i+1}</i><span class="el-seal">${r.el}</span><span class="step-t"><b>${hm(r.t)}</b><small>${titleOf(r.el)}</small></span>${st==='now'?'<em>進行中</em>':''}</button>`; }).join('<span class="step-a" aria-hidden="true"></span>')}</div>` : '';
   const mapCard = `<div class="card"><div class="card-hd"><h2 class="ttl">${myRoute?'闖關順序與地圖':'園區地圖．五行關卡'}</h2>
       <div class="row"><button class="btn ghost sm" onclick="openBigMap()">🔍 放大地圖</button></div></div>
     ${myRoute?`<div class="steps-wrap">${steps}${info}</div>`:''}<div class="map-wrap"><div class="map-scroll"><div class="map-box" id="mapBox" onclick="if(event.target===this&&ss.mapSel){ss.mapSel=null;render()}"><img src="${MAP_IMG}" alt="宜蘭傳藝園區導覽地圖">${pins}</div></div>${myRoute?'':info}</div>
@@ -2359,39 +2196,6 @@ function zoomBigMap(d, center){
 
 /* ===== 排行榜 ===== */
 // 前三名：已開箱優先 → 打開寶箱的時間越早越前面
-function rankKey(c){
-  const st=boxStatus(c);
-  return [st==='opened'?0:st==='playing'?1:st==='failed'?2:3, st==='opened'? S.box[c].end : 1e15];
-}
-function cmp(x,y){ const a=rankKey(x), b=rankKey(y); for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]-b[i]; return x-y; }
-function vRank(){
-  const all20 = Array.from({length:20},(_,i)=>i+1);
-  const opened = all20.filter(c=>boxStatus(c)==='opened').length;
-  return `<div class="card"><h2 style="margin:0 0 6px">戲班排行榜</h2>
-    <div class="muted">上、下半場各自排：已開箱的戲班照打開寶箱的先後排名，最先打開的勝出</div>
-    <div class="big-stat"><div>五關登記完成<b>${all20.filter(c=>regCount(c)===5).length} / 20</b></div><div>已開箱<b>${opened} / 20</b></div></div></div>
-    <div class="card"><h2 style="margin:0 0 10px">${ic('trophy')} 前三名（最先打開寶箱）</h2>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
-      ${[1,2].map(h=>{ const top = Array.from({length:10},(_,i)=>i+1+(h-1)*10).filter(c=>boxStatus(c)==='opened').sort(cmp).slice(0,3);
-        return `<div><div class="sub-sec" style="margin-top:0">${h===1?'上半場（第一梯）':'下半場（第二梯）'}</div>
-          ${[0,1,2].map(i=>`<div class="row" style="justify-content:space-between;padding:8px 4px;border-bottom:1px dashed #d6bf94">
-            <span style="font-size:20px">${['🥇','🥈','🥉'][i]} ${top[i]?`<b>第 ${top[i]} 戲班</b>`:'<span class="muted">尚未產生</span>'}</span>
-            <span class="muted">${top[i]?`${clock(S.box[top[i]].end)} 開箱・猜 ${usedGuess(top[i])} 次`:''}</span></div>`).join('')}</div>`; }).join('')}
-      </div><div class="muted" style="margin-top:8px">同步記錄在試算表「開箱排名」分頁</div></div>
-    ${[1,2].map(h=>{
-      const list = Array.from({length:10},(_,i)=>i+1+(h-1)*10).sort(cmp);
-      return `<div class="card"><h2>${h===1?'上半場（第一梯）':'下半場（第二梯）'}</h2><div class="scroll"><table class="rank">
-      <tr><th>名次</th><th>戲班</th>${ELEMS.map(e=>`<th>${e}</th>`).join('')}<th>勝場</th><th>猜測</th><th>寶箱</th><th>開箱時間</th><th>解箱用時</th><th>尋寶單</th></tr>
-      ${list.map((c,i)=>{const st=boxStatus(c), d=duration(c);
-        return `<tr class="${st==='opened'&&i<3?'top'+(i+1):''}"><td>${st==='opened'?['🥇','🥈','🥉'][i]||i+1:'—'}</td><td><b>第 ${c} 戲班</b></td>
-        ${ELEMS.map(e=>{const r=res(e,c);return `<td>${r?(r.win?'<span class="o">○</span>':'<span class="x">✕</span>'):'<span class="d">·</span>'}</td>`}).join('')}
-        <td><b>${wins(c)}</b></td><td>${usedGuess(c)}/${allowed(c)}</td>
-        <td><span class="chip ${st==='opened'?'win':st==='failed'?'lose':st==='playing'?'play':''}">${STATUS_TXT[st]}</span></td>
-        <td>${st==='opened'?clock(S.box[c].end):'—'}</td>
-        <td data-timer="${c}">${mmss(d)}</td><td>${S.hunt[c]?.submitted?(()=>{const h=huntScore(c);return h.graded?`${h.ok}/${h.graded}`:'已交';})():'—'}</td></tr>`}).join('')}
-      </table></div><div class="muted" style="margin-top:6px">○ 勝　✕ 敗　· 未登記</div></div>`}).join('')}`;
-}
-
 /* ===== 後台 ===== */
 /* ===== 關主後台（關卡登記＋系統設定） ===== */
 function vStaff(){
@@ -2407,11 +2211,9 @@ function vStaff(){
   const sub = ss.sub;
   return `${REMOTE?'':'<div class="warn">本機示範模式：資料只存在這台裝置，戲班密碼是假資料。部署 GAS 後把網址填進 API_URL 才會連上試算表。</div>'}<div class="staff-bar"><div class="seg">
       <button class="${sub==='reg'?'on':''}" onclick="ss.sub='reg';render()">${ic('staff')}關卡登記</button>
-      <button class="${sub==='rank'?'on':''}" onclick="ss.sub='rank';render()">${ic('trophy')}排行榜</button>
-      <button class="${sub==='award'?'on':''}" onclick="ss.sub='award';render()">${ic('medal')}頒獎</button>
       <button class="${sub==='set'?'on':''}" onclick="ss.sub='set';render()">${ic('gear')}系統設定</button></div>
 </div>
-    ${sub==='reg' ? vStation() : sub==='rank' ? vRank() : sub==='award' ? vAward() : vAdmin()}`;
+    ${sub==='reg' ? vStation() : vAdmin()}`;
 }
 function staffLogin(){ const i=document.getElementById('spin'); staffLoginWith(i.value.trim(), 'spinErr', i); }
 function vAdmin(){
@@ -2429,16 +2231,6 @@ function vAdmin(){
         <td><input type="text" id="ts${c}" value="${esc(t.soup||'')}" maxlength="4" inputmode="numeric" style="width:76px;letter-spacing:3px"></td></tr>`}).join('')}
     </table></div>
     <div class="row" style="margin-top:10px"><button class="btn" onclick="savePw()">儲存</button></div></div>
-
-  <div class="card"><h3>${ic('scroll')}楊麗花展尋寶單題目</h3>
-    <div class="muted">實地踩點後在這裡修改題目與正解；正解可填多個，用「/」分隔（例如：宜蘭/宜蘭縣）。正解空白的題目不自動對答案。</div>
-    ${HQE().map((q,i)=>`<div class="hq-edit"><span class="hq-no">${i+1}</span>
-      <div><label>展區</label><input type="text" id="hz${i}" value="${esc(q.zone)}"></div>
-      <div><label>題目</label><input type="text" id="hqq${i}" value="${esc(q.q)}"></div>
-      <div><label>正解</label><input type="text" id="ha${i}" value="${esc(q.a||'')}" ${q.photo?'disabled placeholder="拍照題免填"':''}></div>
-      <label class="chk sm"><input type="checkbox" id="hp${i}" ${q.photo?'checked':''}>拍照題</label>
-      <button class="btn ghost sm" onclick="huntDel(${i})">刪除</button></div>`).join('')}
-    <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="huntAdd()">＋ 新增題目</button><button class="btn" onclick="huntSave()">儲存題目</button></div></div>
 
   <div class="card"><h3>${ic('soup')}土關海龜湯</h3>
     <div class="muted">海龜湯題目都在試算表「土關-海龜湯」分頁填（由上往下題目 1～10，照「戲班設定」的「社」欄發題；判定關鍵字要全部出現才算對，不管順序），是非題的回答在「土關-問答」分頁（沒對到回「無關」）。每班一組 4 位數土關密碼（「戲班設定」土關密碼欄，或上面表格），密碼卡連引言一起印；輸入密碼先看規則，按「確定」才開始計時 5 分鐘；同一班每個人都可以輸入，不會重新計時。測試戲班 1～6 的土關密碼是 0001～0006。</div>
@@ -2471,7 +2263,6 @@ function adminClassPanel(){
     <div class="row"><button class="btn sm" onclick="adjExtra(${c},1)">次數 +1</button><button class="btn sm ghost" onclick="adjExtra(${c},-1)">次數 −1</button>
     ${b?`<button class="btn sm ghost" onclick="reopenBox(${c})" ${b.status==='failed'?'':'disabled'}>失敗→恢復解箱</button>
     <button class="btn sm" style="background:#555" onclick="resetBox(${c})">重置寶箱紀錄</button>`:''}
-    ${S.hunt[c]?`<button class="btn sm ghost" onclick="if(confirm('重置第 ${c} 戲班的尋寶單作答？'))adminOp('resetHunt',{target:${c}})">重置尋寶單</button>`:''}
     ${res('火',c)?`<button class="btn sm ghost" onclick="if(confirm('取消第 ${c} 戲班的火關過關（要重新上傳照片）？'))adminOp('resetFire',{target:${c}},'已重設火關')">重設火關</button>`:''}
     ${S.soup[c]||res('土',c)?`<button class="btn sm ghost" onclick="if(confirm('重設第 ${c} 戲班的海龜湯（紀錄清空，重新輸入土關密碼會重新計時）？'))adminOp('resetSoup',{target:${c}},'已重設海龜湯')">重設海龜湯</button>`:''}
     <button class="btn sm ghost" onclick="if(confirm('清除第 ${c} 戲班在「我的題目」輸入過的答案？'))adminOp('resetAnswers',{target:${c}},'已清除作答紀錄')">清除題目作答</button></div>
@@ -2490,7 +2281,6 @@ async function saveStaffPin(){
   const v=document.getElementById('s_staff').value.trim(); if(!v) return toast('密碼不可空白');
   const r = await adminOp('adminPin', {newPin:v}, '後台密碼已更新'); if(r.ok) setPin(v);
 }
-function setWeather(w){ adminOp('weather', {weather:w}, w==='rain'?'已切換為雨備版':'已切換為晴天版'); }
 function savePw(){
   const teams={};
   for(let c=1;c<=20;c++){
@@ -2504,12 +2294,6 @@ function savePw(){
   }
   adminOp('teams', {teams}, '各戲班密碼與發題設定已更新');
 }
-// 尋寶單題目：編輯中的草稿，按「儲存題目」才送出
-const HQE = () => ss.huntDraft || HQ();
-function huntRead(){ return HQE().map((q,i)=>({zone:document.getElementById('hz'+i).value.trim(), q:document.getElementById('hqq'+i).value.trim(), a:document.getElementById('ha'+i).value.trim(), photo:document.getElementById('hp'+i).checked})); }
-async function huntSave(){ const r = await adminOp('hunt', {hunt:huntRead().filter(x=>x.q)}, '尋寶單題目已更新'); if(r.ok){ ss.huntDraft=null; render(); } }
-function huntAdd(){ ss.huntDraft = [...huntRead(), {zone:'', q:'新題目', a:''}]; render(); }
-function huntDel(i){ if(!confirm(`刪除第 ${i+1} 題？`)) return; const l=huntRead(); l.splice(i,1); ss.huntDraft=l; render(); }
 function saveTable(){ adminOp('guessTable', {table:[0,1,2,3,4,5].map(w=>Math.max(0,parseInt(document.getElementById('gt'+w).value)||0))}, '次數表已更新'); }
 function adjAll(d){
   if(!confirm(`確定讓全部 20 個戲班的可猜次數 ${d>0?'+':'−'}1？`)) return;
