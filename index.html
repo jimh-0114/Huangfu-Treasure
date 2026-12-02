@@ -1040,11 +1040,11 @@ var ENGINE = (function(){
     o.triesLeft = Math.max(0, SOUP_TRIES - soupTries(s));
     return o;
   }
-  // 關鍵字判斷：判定關鍵點全中＝還原；不然查「土關-問答」，沒對到回「換個問法試試」
+  // 關鍵字判斷：判定關鍵點全中＝還原；不然查「土關-問答」，沒對到回「無關」
   function soupKw(S,c,src,q){
     var v = soupVer(S,c,src), keys = parseKeys(((S.soupQ||{})[v]||{}).keys);
     if(keys.length && hit(q, keys)) return {v:v, solved:true, ans:''};
-    var list = (S.soupQA||{})[v] || [], ans = '換個問法試試';
+    var list = (S.soupQA||{})[v] || [], ans = '無關';
     for(var i=0;i<list.length;i++){ var g = parseKeys(list[i].k); if(g.length && hit(q, g)){ ans = String(list[i].r||'').trim() || '是'; break; } }
     return {v:v, solved:false, ans:ans};
   }
